@@ -98,6 +98,7 @@ input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid
 <div class="seg" id="decks"><button data-d="fr">Französisch</button><button data-d="de">Deutsch</button></div><span class="small" id="wer"></span></div></div></header>
 <main><section class="band" id="start" style="padding-top:8px"><div class="wrap"><h2 class="claim">Lerne, den richtigen Trumpf anzusagen</h2>
 <p class="vor">Was machst du Trumpf? Wann schiebst du? Und welche Karte spielst du aus? Hier übst du den Schieber an 50 Händen. Zu jeder Hand gibt es die Lösung und eine Begründung.</p>
+<p class="vor" style="font-size:16px"><b>Unser Ziel:</b> Du sollst mit der Zeit besser jassen. Garantieren können wir das nicht, denn beim Jassen gehören auch Kartenglück, Erfahrung und der Partner dazu. Wer regelmässig übt und die Begründungen liest, hat aber gute Chancen.</p>
 <div class="row"><button class="go" data-geh="reg">Gratis registrieren</button><button class="ghost" data-zu="anm">Anmelden</button></div>
 <h2 class="zt">Probier es gleich aus</h2><div class="dem"><div id="d0"></div><div id="d1"></div></div></div></section>
 <section class="band" id="feltSec" style="padding-top:8px" hidden><div class="wrap"><div class="felt"><div class="meta"><span id="hLabel"></span><span id="stat" class="stat" style="color:#d7e6da"></span></div><div class="hand" id="hand"></div></div></div></section>
@@ -1505,7 +1506,7 @@ function render(){const inn=!!prof;$('nav').hidden=!inn;$('mSpiel').hidden=!(inn
  if(v==='login')demo();
  const P=$('panel');
  if(v==='play'||v==='rules'){renderRules();if(inn&&!prof.regeln){
-   P.insertAdjacentHTML('afterbegin',`<div class="q"><h2>Willkommen, ${esc(prof.nick)}</h2><p style="margin:6px 0 0">Lies zuerst die Grundsätze. Ganz unten bestätigst du sie, danach beginnen die Übungen.</p></div>`);
+   P.insertAdjacentHTML('afterbegin',`<div class="q"><h2>Willkommen, ${esc(prof.nick)}</h2><p style="margin:6px 0 0">Lies zuerst die Grundsätze. Ganz unten bestätigst du sie, danach beginnen die Übungen.</p><p style="margin:10px 0 0"><b>Unser Ziel:</b> Du sollst mit der Zeit besser jassen. Garantieren können wir das nicht, denn beim Jassen gehören auch Kartenglück, Erfahrung und der Partner dazu. Wer regelmässig übt und die Begründungen liest, hat aber gute Chancen.</p></div>`);
    P.insertAdjacentHTML('beforeend',`<form class="q" id="fRegeln" style="margin-top:20px">${meld()}<label class="ck"><input type="checkbox" id="gelesen" required> <span>Ich habe die Grundsätze gelesen.</span></label><button class="go" style="margin-top:12px">Bestätigen und üben</button></form>`)}return}
  P.innerHTML=`<div class="eng">${({lade:()=>'<p class="q">Wird geladen …</p>',login:vLogin,reg:vReg,pw:vPw,profil:vProfil,konto:vKonto,report:()=>'',ds:vDs}[v]||vLogin)()}</div>`;if(v==='report')report()}
 /* ---------- Zwei Beispiele auf der Startseite, ohne Anmeldung ---------- */
