@@ -24,7 +24,7 @@ button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px soli
 </head>
 <body><div class="wrap">
 <header class="row" style="justify-content:space-between;margin-bottom:10px"><h1 style="font-size:clamp(26px,4vw,34px)">Jass-Trainer · Schieber</h1><nav class="seg" aria-label="Bereiche"><a href="./">Üben</a><a href="spielen.html" aria-current="page">Spielen</a></nav>
-<div class="row"><button class="btn" id="offen" aria-pressed="false">Alle Karten zeigen</button><button class="btn" id="deck">Deutsche Karten</button><button class="btn" id="vrb">Training oder Turnier</button></div></header>
+<div class="row" id="kn" hidden><button class="btn" id="offen" aria-pressed="false">Alle Karten zeigen</button><button class="btn" id="deck">Deutsche Karten</button><button class="btn" id="vrb">Training oder Turnier</button><button class="btn" id="raus" hidden>Abmelden</button></div></header>
 <style>
 .main{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:16px;align-items:start}.main aside{grid-column:2;grid-row:1/3}@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:12px}.main aside{grid-column:1;grid-row:auto}}
 .felt{background:radial-gradient(ellipse at 50% 40%,var(--felt),var(--felt2));color:#f4f7f1;border-radius:18px;padding:clamp(10px,1.6vw,18px);box-shadow:inset 0 0 0 5px rgba(0,0,0,.13)}
@@ -1650,8 +1650,8 @@ const bieter=()=>d.by0==='P'?(d.fore+2)%4:d.fore;
 const sitz=()=>{if(phase==='bid')return mensch(bieter())?bieter():0;if(phase!=='play'||!d.tr)return 0;const t=st().turn;return mensch(t)?t:0};
 const gleichwie=()=>{const V=!d.ueb&&ref();return V&&d.tr===V.tr&&d.by===V.by&&mv.every((c,i)=>c===V.cmv[i])?V.cmv[mv.length]:null};
 const mische=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-/* Pro Runde ein neuer Partner und neue Gegner, nie zweimal der gleiche Partner */
-function lose(n){const me=PN[0].toLowerCase(),L=[],weg=[];for(let i=0;i<n;i++){const z=mische(VN.filter(x=>x.toLowerCase()!==me&&!weg.includes(x)));weg.push(z[1]);L.push(z.slice(0,3))}return L}
+/* Pro Runde ein neuer Partner und neue Gegner, nie zweimal der gleiche Partner. Bei Max ist Yvonne immer die Partnerin */
+function lose(n){const me=PN[0].toLowerCase(),L=[],weg=[];if(!WEB||WEB.max){const z=mische(VN.filter(x=>x!=='Yvonne'&&x.toLowerCase()!==me));return Array.from({length:n},(_,i)=>[z[2*i],'Yvonne',z[2*i+1]])}for(let i=0;i<n;i++){const z=mische(VN.filter(x=>x.toLowerCase()!==me&&!weg.includes(x)));weg.push(z[1]);L.push(z.slice(0,3))}return L}
 function namen(){if(!P.nm)P.nm=P.vr?[['Martin','Yvonne','Sara']]:lose(ANZ()/PARTIE);[PN[1],PN[2],PN[3]]=P.nm[Math.floor(nrA()/PARTIE)]||P.nm[0]}
 function start(a,o={}){schau=null;P={id:Date.now().toString(36),art:a,b:[],ref:{},nr:0,fore:Math.floor(Math.random()*4),lost:0,n:0,good:0,...o};if(a==='v'){P.vr=VID;P.fore=VR[0].fore}
  if(a==='t'&&P.tk==='gleich'){P.tid=TID;/* Reihenfolge mischen, aber die Vorhand bleibt, wie sie zum Spiel gehört */const je=[0,1,2,3].map(f=>mische(T48.map((x,i)=>i).filter(i=>T48[i].fore===f)));P.ord=Array.from({length:48},(_,n)=>je[(P.fore+n)%4].pop())}
@@ -1666,11 +1666,11 @@ function vrWahl(){const b=$('vrbox'),R=k=>{const x=store.get('runde-'+k,null);re
  ${WEB&&WEB.tk==='zufall'?'':`<button class="btn" data-w="tg">Turnier, gleiche Karten für alle<span>48 Spiele. Alle spielen die gleichen Blätter, jeder in anderer Reihenfolge${WEB?'. Dein Nickname und deine Punkte kommen in die Rangliste, es zählt dein erstes fertiges Turnier':''}</span></button>`}
  ${WEB&&WEB.tk==='gleich'?'':'<button class="btn" data-w="tz">Turnier, zufällige Karten<span>48 Spiele wie an einem echten Turnier</span></button>'}
  ${WEB?'':`<button class="btn" data-w="v1">Vergleichsrunde<span>12 feste Spiele, du spielst nur dich</span></button><button class="btn" data-w="v2">Vergleichsrunde mit Partner<span>Du spielst auch für deinen Partner</span></button><button class="btn" data-w="v4">Vergleichsrunde, alle vier<span>Du spielst jede Karte selbst</span></button>`}</div>
- <p class="small mut">Im Turnier gibt es keine Tipps, kein Zurück und kein Nochmals. Nach jeder Runde mit 12 Spielen kannst du sie anschauen.</p><button class="btn" data-w="x">Schliessen</button>`;if($('nick'))$('nick').value=PN[0];b.scrollIntoView({block:'nearest'})}
+ <p class="small mut">Im Turnier gibt es keine Tipps, kein Zurück und kein Nochmals. Nach jeder Runde mit 12 Spielen kannst du sie anschauen.${WEB?' Du kannst jederzeit aufhören oder dich abmelden und das Turnier später weiterspielen, auch an einem anderen Gerät. Dort geht es mit dem nächsten Spiel weiter.':''}</p><button class="btn" data-w="x">Schliessen</button>`;if($('nick'))$('nick').value=PN[0];b.scrollIntoView({block:'nearest'})}
 /* ---------- Zweiter Rechner: spielt zufällige Spiele nebenbei selbst durch ---------- */
 let wk2=null,rq=Promise.resolve();const ask2=m=>new Promise((ok,no)=>{const id=++seq;wait.set(id,{ok,no});wk2.postMessage({...m,id})});
 function rechne(i,hands,fore){const R=P;if(fest(i)||(R.ref||(R.ref={}))[i])return;rq=rq.then(async()=>{if(R.ref[i])return;try{if(!wk2){wk2=neuerWorker();await ask2({k:'init',bin:bytes(BIN)})}R.ref[i]=await ask2({k:'selbst',hands,fore});
-  statRef(R.id,i,R.ref[i].cpt[0]);if(R===P){merken();blatt();if(phase==='end'&&show===null){coach();vrTab()}}else{const k='runde-'+(R.art||'n'),x=store.get(k,null);if(x&&x.P.id===R.id){x.P.ref=R.ref;store.set(k,x)}}}catch(e){}})}
+  statRef(R.id,i,R.ref[i]);if(R===P){merken();blatt();if(phase==='end'&&show===null){coach();vrTab()}}else{const k='runde-'+(R.art||'n'),x=store.get(k,null);if(x&&x.P.id===R.id){x.P.ref=R.ref;store.set(k,x)}}}catch(e){}})}
 function nachholen(){const A=akten();for(let i=0;i<P.b.length;i++)if(!ref(i)&&A[i])rechne(i,A[i].d.hands,A[i].d.fore);if(!d.ueb&&!P.b[P.nr])rechne(P.nr,d.hands,d.fore)}
 /* ---------- Gespielte Spiele aufheben und nochmals anschauen ---------- */
 const akten=()=>store.get('akten',{})[P.id]||{};
@@ -1687,8 +1687,10 @@ $('fbbox').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(
  if(b.id==='fbx'){fbFertig();fbK=null;$('fbbox').hidden=true;return}if(b.id!=='fbok')return;const t=$('fbt').value.trim();if(!fbS&&!t){$('fbm').textContent='Wähle zuerst Sterne oder schreib etwas.';return}
  const x={s:fbS,t,art:art(),n:P.b.length};b.disabled=true;try{await WEB.feedback(x);fbFertig();fbK='danke';$('fbbox').innerHTML='<h2>Danke!</h2><p style="margin-bottom:0">Dein Feedback ist angekommen.</p>'}catch(q){b.disabled=false;$('fbm').textContent='Senden hat nicht geklappt. Bitte nochmals versuchen.'}};
 /* ---------- Statistik ---------- */
-function statNeu(){if(P.wer===4)return;const L=store.get('stat',[]),s=st();L.push({r:P.id,i:P.nr,a:art(),k:P.tk||null,tid:P.tid||null,at:Date.now(),t:d.tr,by:d.by,f:d.fore,w:s.pt[0],c:ref()?ref().cpt[0]:null});store.set('stat',L.slice(-2000));if(WEB)WEB.runde(P.id)}
-function statRef(r,i,c){const L=store.get('stat',[]),x=L.find(y=>y.r===r&&y.i===i);if(x){x.c=c;store.set('stat',L);if(WEB)WEB.runde(r)}}
+/* h = verteilte Karten, m = gespielte Karten, cm/ct/cb = gleiche Karten vom Computer gespielt. So lässt sich ein Spiel später nachrechnen */
+const mitRef=V=>V?{c:V.cpt[0],cm:V.cmv.join(''),ct:V.tr,cb:V.by}:{c:null};
+function statNeu(){if(P.wer===4)return;const L=store.get('stat',[]),s=st();L.push({r:P.id,i:P.nr,a:art(),k:P.tk||null,tid:P.tid||null,at:Date.now(),t:d.tr,by:d.by,f:d.fore,w:s.pt[0],...(P.nr?{}:{ko:JSON.stringify({o:P.ord||null,f:P.fore,N:P.nm})}),nm:PN.slice(1),h:d.hands.flat().join(''),m:mv.join(''),...mitRef(ref())});store.set('stat',L.slice(-2000));if(WEB)WEB.runde(P.id)}
+function statRef(r,i,V){const L=store.get('stat',[]),x=L.find(y=>y.r===r&&y.i===i);if(x){Object.assign(x,mitRef(V));store.set('stat',L);if(WEB)WEB.runde(r)}}
 function statistik(){const L=store.get('stat',[]);if(!L.length){$('stat').innerHTML='<p class="small mut">Nach dem ersten Spiel steht hier deine Statistik.</p>';return}
  const z=(n,l)=>{if(!l.length)return'';const m=l.filter(x=>x.c!==null&&x.c!==undefined),q=m.reduce((a,x)=>a+x.w-x.c,0)/m.length;return`<tr><td>${n}</td><td>${l.length}</td><td>${(l.reduce((a,x)=>a+x.w,0)/l.length).toFixed(1)}</td><td class="${m.length?pk(Math.round(q*10)):''}">${m.length?(q>0?'+':q<0?'−':'')+Math.abs(q).toFixed(1):''}</td></tr>`},K='<tr><th></th><th>Spiele</th><th>Schnitt</th><th>±</th></tr>',wir=x=>x.f%2===0;
  const T=[...new Set(L.filter(x=>x.a==='t').map(x=>x.r))].reverse().map(r=>L.filter(x=>x.r===r));
@@ -1702,21 +1704,25 @@ let fo={},P,d,mv,log,ev,phase,tok=0,show=null,tip=false,bidP=null;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms)),pub=()=>({fore:d.fore,tr:d.tr,by:d.by});
 const st=()=>state(d,mv);
 const shuffle=()=>{const a=ALL.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return[0,1,2,3].map(p=>a.slice(p*9,p*9+9))};
-function deal(hands,ueb){tok++;schau=null;const V=fest(P.nr);if(V)hands=V.hands;d={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),hands,fore:(P.fore+P.nr)%4,tr:null,by:null};mv=[];log={};fo={};ev=null;show=null;tip=false;bidP=null;phase='bid';if(ueb){d.tal=1;d.ueb=1}else rechne(P.nr,d.hands,d.fore);run()}
+/* Das nächste Spiel wird schon verteilt und vom zweiten Rechner gespielt. So steht der Vergleich von der ersten Karte an fest */
+function vorrat(){const i=P.nr+1;if(i>=ANZ()||fest(i))return;if(!P.next||P.next.nr!==i)P.next={nr:i,hands:shuffle()};rechne(i,P.next.hands,(P.fore+i)%4)}
+/* Beim ersten Spiel kurz warten, bis der Vergleich bereit ist. Solange du gleich spielst wie der Computer, spielen dann auch die anderen genau gleich */
+const bereit=async()=>{for(let i=0;i<35&&!d.ueb&&!mv.length&&!ref();i++)await sleep(200)};
+function deal(hands,ueb){tok++;schau=null;const V=fest(P.nr);if(V)hands=V.hands;d={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),hands,fore:(P.fore+P.nr)%4,tr:null,by:null};mv=[];log={};fo={};ev=null;show=null;tip=false;bidP=null;phase='bid';if(ueb){d.tal=1;d.ueb=1}else{rechne(P.nr,d.hands,d.fore);vorrat()}run()}
 function fail(){phase='err';draw()}
 /* Ablauf bis der Mensch dran ist */
 async function run(){const t=++tok,live=()=>t===tok;try{
  if(phase==='bid'&&!d.by){ /* Trumpfwahl: Vorhand, nach Schieben der Partner */
   const who=d.by0==='P'?(d.fore+2)%4:d.fore,w2=d.by0==='P'?2:0;
   if(mensch(who)){bidP=ask({k:'bid',hand:d.hands[who],who:w2,ms:2600});bidP.catch(()=>{});draw();return}
-  draw();const bw=bidwie(),[r]=await Promise.all([bw?[{t:bw}]:ask({k:'bid',hand:d.hands[who],who:w2,ms:1100}),sleep(1100)]);if(!live())return;
+  draw();await bereit();if(!live())return;const bw=bidwie(),[r]=await Promise.all([bw?[{t:bw}]:ask({k:'bid',hand:d.hands[who],who:w2,ms:1100}),sleep(1100)]);if(!live())return;
   const wahlPC=bw||zufallAnsage(r);if(wahlPC==='P'){d.by0='P';draw();await sleep(900);if(live())run();return}
   d.tr=wahlPC;d.by=d.by0||'M';phase='said';draw();await sleep(1500);if(!live())return;phase='play'}
  if(phase==='said')phase='play';
  for(;;){const s=st();if(s.done){finish();return}
   if(phase==='trick')return;
   if(mensch(s.turn)){tip=false;ev=ask({k:'cards',d:pub(),mv:mv.slice(),hand:s.h[s.turn],ms:650});ev.catch(()=>{});draw();return}
-  draw();const vor=gleichwie(),[c]=await Promise.all([vor||ask({k:'play',d:pub(),mv:mv.slice(),hand:s.h[s.turn],ms:600}),sleep(650)]);if(!live())return;add(c)}
+  draw();await bereit();if(!live())return;const vor=gleichwie(),[c]=await Promise.all([vor||ask({k:'play',d:pub(),mv:mv.slice(),hand:s.h[s.turn],ms:600}),sleep(650)]);if(!live())return;add(c)}
  }catch(e){if(live())fail()}}
 function add(c){mv.push(c);merken();if(mv.length%4===0)keepGame();if(mv.length%4===0&&mv.length<36)phase='trick';if(mv.length%4===0&&mv.length<36)draw()}
 async function mine(c){const s=st(),wer=s.turn;if(phase!=='play'||!mensch(wer)||s.done||!legal(s.h[wer],s.cur?s.cur.m:[],d.tr).includes(c))return;
@@ -1841,7 +1847,7 @@ $('hand').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)play(
 $('act').onclick=async e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.b)return bidMine(b.dataset.b);
  if(b.id==='go'){phase='play';run()}
- if(b.id==='nx'){if(P.nr+1<ANZ()){P.nr++;bk=null;deal(shuffle())}else{vrWahl();$('vrbox').scrollIntoView({block:'center'})}}
+ if(b.id==='nx'){if(P.nr+1<ANZ()){P.nr++;bk=null;deal(P.next&&P.next.nr===P.nr?P.next.hands:shuffle())}else{vrWahl();$('vrbox').scrollIntoView({block:'center'})}}
  if(b.id==='zur')zurueck();
  if(b.id==='wei')anschauen(schau+1);
  if(b.id==='mrk'&&!d.mrk){d.mrk=1;b.textContent='Für den Jass-Trainer gemerkt ✓';const V=ref();jobs.set('gruende/'+d.id+'-trainer',{v:{at:Date.now(),trainer:1,hands:d.hands.map(h=>h.slice()),fore:d.fore,tr:d.tr,by:d.by,mv:mv.slice(),pt:st().pt.slice(),ctr:V?V.tr:null,cby:V?V.by:null,cmv:V?V.cmv:null,cpt:V?V.cpt.slice():null},done:ok=>{if(!ok){d.mrk=0;b.textContent='Merken hat nicht geklappt. Nochmals tippen'}}});flush();akte();merken()}
@@ -1863,7 +1869,7 @@ $('blatt').onclick=e=>{const b=e.target.closest('[data-g]');if(b)anschauen(+b.da
 $('brund').onclick=e=>{const b=e.target.closest('[data-r]');if(b){bk=+b.dataset.r;blatt()}};
 $('stbox').ontoggle=()=>{if($('stbox').open)statistik()};
 addEventListener('keydown',e=>{if(e.key===' '&&phase==='trick'&&!/BUTTON|SUMMARY|TEXTAREA|INPUT/.test(document.activeElement.tagName)){e.preventDefault();phase='play';run()}});
-PN[0]=WEB?WEB.nick.slice(0,14):store.get('nick','Max');if(WEB){$('shin').textContent='Tippe eine Karte an, um die Erklärung dazu zu sehen.';$('rgbox').hidden=false;$('rgbox').ontoggle=()=>{if($('rgbox').open)rangliste()}}rules();$('coach').innerHTML='<p class="mut">Der Rechner startet …</p>';
+PN[0]=WEB?WEB.nick.slice(0,14):store.get('nick','Max');if(WEB){$('shin').textContent='Tippe eine Karte an, um die Erklärung dazu zu sehen.';$('raus').hidden=false;$('raus').onclick=()=>{$('raus').disabled=true;$('raus').textContent='Wird gespeichert …';if(schau===null)merken();WEB.raus()};$('rgbox').hidden=false;$('rgbox').ontoggle=()=>{if($('rgbox').open)rangliste()}}rules();$('coach').innerHTML='<p class="mut">Der Rechner startet …</p>';
 (async()=>{try{await boot();if(!weiter())newGame()}catch(e){fail()}})();
 };
 /* ---------- Anbindung an Anmeldung und Datenbank ---------- */
@@ -1872,13 +1878,28 @@ BE.watch(async u=>{
  if(!u){location.replace('./');return}
  if(an)return;an=true;
  try{
-  const[{prof},tk,rd]=await Promise.all([BE.laden(),BE.spTurnier().catch(()=>'beide'),BE.spRunden().catch(()=>[])]);
+  const[{prof},tk,rd,max]=await Promise.all([BE.laden(),BE.spTurnier().catch(()=>'beide'),BE.spRunden().catch(()=>[]),BE.admin()]);
   if(!prof||!prof.regeln){location.replace('./');return}
+  /* Spielen geht erst nach 50 gelösten Übungen, egal mit welchem Erfolg. Max darf immer */
+  const SOLL=50,hat=prof.n||0;
+  if(!max&&hat<SOLL){W.innerHTML=`<h2>Zuerst üben, dann spielen</h2><p>Spielen kannst du, sobald du ${SOLL} Übungen gelöst hast. Wie gut du sie gelöst hast, spielt keine Rolle.</p><p><b>${hat} von ${SOLL} Übungen gelöst</b>, es ${SOLL-hat===1?'fehlt noch eine':'fehlen noch '+(SOLL-hat)}.</p><p><a class="btn go" style="display:inline-block;text-decoration:none" href="./">Weiter üben</a></p>`;return}
   const K='jasschule-'+u.uid+'-',get=(k,f)=>{try{return JSON.parse(localStorage.getItem(K+k))??f}catch(e){return f}},set=(k,v)=>{try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}};
+  const karten=y=>Object.fromEntries(['ko','nm','h','m','cm','ct','cb'].filter(k=>y[k]).map(k=>[k,y[k]]));
   /* Statistik von anderen Geräten ergänzen */
   const L=get('stat',[]),da=new Set(L.map(x=>x.r+'/'+x.i));
-  for(const r of rd)for(const g of r.g||[])if(!da.has(r.id+'/'+g.i))L.push({r:r.id,i:g.i,a:r.art,k:r.tk,tid:r.tid,at:g.at,t:g.t,by:g.by,f:g.f,w:g.w,c:g.c});
-  L.sort((a,b)=>a.at-b.at);set('stat',L);
+  for(const r of rd)for(const g of r.g||[])if(!da.has(r.id+'/'+g.i))L.push({r:r.id,i:g.i,a:r.art,k:r.tk,tid:r.tid,at:g.at,t:g.t,by:g.by,f:g.f,w:g.w,c:g.c,...karten(g)});
+  /* Runden von früher, bei denen die Karten noch nicht mitgespeichert wurden, aus den aufgehobenen Spielen ergänzen */
+  const A=get('akten',{}),RF={},NA={},KO={},neu=new Set;for(const k of['runde','runde-n','runde-t']){const P=(get(k,null)||{}).P;if(P)RF[P.id]=P.ref||{},NA[P.id]=P.nm,KO[P.id]=JSON.stringify({o:P.ord||null,f:P.fore,N:P.nm})}
+  for(const x of L)if(!x.i&&!x.ko&&KO[x.r]){x.ko=KO[x.r];neu.add(x.r)}
+  for(const x of L){const a=(A[x.r]||{})[x.i],V=(RF[x.r]||{})[x.i];if(x.m||!a||a.mv.length!==36)continue;x.h=a.d.hands.flat().join('');x.m=a.mv.join('');const N=(NA[x.r]||[])[Math.floor(x.i/12)];if(N)x.nm=N;if(V){x.cm=V.cmv.join('');x.ct=V.tr;x.cb=V.by}neu.add(x.r)}
+  L.sort((a,b)=>a.at-b.at);set('stat',L);if(neu.size)set('senden',[...new Set([...get('senden',[]),...neu])]);
+  /* Angefangenes Turnier von einem anderen Gerät übernehmen: Das letzte fertige Spiel wird angezeigt, danach geht es mit dem nächsten weiter */
+  {const r=rd.filter(x=>x.art==='t').sort((a,b)=>b.start-a.start)[0],g=r&&r.g.slice().sort((a,b)=>a.i-b.i),l=g&&g[g.length-1],k0=g&&g[0].ko&&JSON.parse(g[0].ko);
+   if(l&&l.m&&k0){const hier=['runde','runde-t'].filter(k=>{const y=get(k,null);return y&&y.P.art==='t'}),alt=hier.map(k=>get(k,null)).find(y=>y.P.id===r.id),teil=(t,n)=>t.match(/../g).reduce((a,c,i)=>{(a[Math.floor(i/n)]||(a[Math.floor(i/n)]=[])).push(c);return a},[]);
+    if(alt?alt.P.b.length<g.length:!hier.length&&g.length<48){
+     const ref={};for(const y of g)if(y.cm)ref[y.i]={tr:y.ct,by:y.cb,cmv:teil(y.cm,1).flat(),cpt:[y.c,157-y.c]};
+     const R={P:{id:r.id,art:'t',tk:r.tk,...(r.tid?{tid:r.tid}:{}),...(k0.o?{ord:k0.o}:{}),fore:k0.f,nm:k0.N,ref,b:g.map(y=>({w:y.w,g:157-y.w,t:y.t,by:y.by,f:y.f})),nr:l.i,lost:0,n:0,good:0},d:{id:r.id+'-'+l.i,hands:teil(l.h,9),fore:l.f,tr:l.t,by:l.by,cnt:1},mv:teil(l.m,1).flat(),log:{}};
+     set('runde-t',R);const j=get('runde',null);if(!j||j.P.id===r.id)set('runde',R)}}}
   try{const d=localStorage.getItem('jt-deck');if(d)set('deck',d)}catch(e){}
   /* Runden speichern. Ohne Internet bleibt die Runde vorgemerkt und wird später gesendet */
   let laeuft=false,nochmal=false;
@@ -1891,14 +1912,14 @@ BE.watch(async u=>{
    try{for(const id of get('senden',[])){
      const g=get('stat',[]).filter(y=>y.r===id).sort((a,b)=>a.i-b.i);
      if(g.length){const s=f=>g.reduce((a,y)=>a+f(y),0),m=y=>y.c!==null;
-      const x={art:g[0].a,tk:g[0].k||null,tid:g[0].tid||null,start:g[0].at,n:g.length,w:s(y=>y.w),c:s(y=>m(y)?y.c:0),v:s(y=>m(y)?y.w:0),g:g.map(y=>({i:y.i,t:y.t,by:y.by,f:y.f,w:y.w,c:y.c,at:y.at}))};
+      const x={art:g[0].a,tk:g[0].k||null,tid:g[0].tid||null,start:g[0].at,n:g.length,w:s(y=>y.w),c:s(y=>m(y)?y.c:0),v:s(y=>m(y)?y.w:0),g:g.map(y=>({i:y.i,t:y.t,by:y.by,f:y.f,w:y.w,c:y.c,at:y.at,...karten(y)}))};
       await BE.spRunde(id,x);await rang(id,g,x)}
      if(!nochmal)set('senden',get('senden',[]).filter(y=>y!==id))}
    }catch(e){console.warn(e)}
    laeuft=false;if(nochmal){nochmal=false;senden()}};
-  window.WEB={uid:u.uid,nick:prof.nick,tk,runde:id=>{const l=get('senden',[]);if(!l.includes(id))set('senden',[...l,id]);senden()},feedback:BE.spFeedback,rangliste:BE.spRangliste};
+  window.WEB={uid:u.uid,nick:prof.nick,tk,max,runde:id=>{const l=get('senden',[]);if(!l.includes(id))set('senden',[...l,id]);senden()},raus:async()=>{senden();for(let i=0;i<30&&laeuft;i++)await new Promise(r=>setTimeout(r,100));await BE.logout();location.replace('./')},feedback:BE.spFeedback,rangliste:BE.spRangliste};
   setInterval(()=>{if(get('senden',[]).length)senden()},20000);senden();
-  W.hidden=true;document.getElementById('haupt').hidden=false;SPIEL();
+  W.hidden=true;document.getElementById('kn').hidden=false;document.getElementById('haupt').hidden=false;SPIEL();
  }catch(e){console.warn(e);an=false;sag('Deine Daten konnten nicht geladen werden. Prüfe dein Internet und lade die Seite neu.')}
 })})();
 </script>
