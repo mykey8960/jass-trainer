@@ -1755,7 +1755,7 @@ async function bidMine(t){const L=log,p=bidP,wer=bieter(),h=d.hands[wer],after=d
  catch(x){L[bi]={g:'zwang',t,p:wer,best:t,d:0,txt:'Die Trumpfwahl konnte nicht bewertet werden.',first:{g:'zwang',d:0}}}
  if(L===log){coach();dots();if(phase==='end')tally()}await go}
 /* ---------- Anzeige ---------- */
-const SO='SHKE',byHand=h=>h.slice().sort((a,b)=>SO.indexOf(a[0])-SO.indexOf(b[0])||(d.tr&&!isNT(d.tr)||d.tr?str(b,d.tr)-str(a,d.tr):RK.indexOf(b[1])-RK.indexOf(a[1])));
+const SO='SHKE',byHand=h=>h.slice().sort((a,b)=>SO.indexOf(a[0])-SO.indexOf(b[0])||RK.indexOf(b[1])-RK.indexOf(a[1]));/* Immer A K D B 10 9 8 7 6, auch beim Trumpf: Umstecken würde am Tisch etwas verraten. Farben rot und schwarz abwechselnd */
 function draw(){if(phase==='err'){$('info').textContent='';$('me').textContent='Der Rechner konnte nicht starten. Bitte lade die Seite neu oder nimm einen anderen Browser.';$('act').innerHTML='';return}
  const s=d.tr?st():{h:d.hands,tr:[],pt:[0,0],cur:null,turn:-1},end=phase==='end';
  namen();if(sicht()&&phase!=='end')d.offen=1;$('offen').hidden=still();$('shin').hidden=still();$('offen').textContent=offen?'Karten verdecken':'Alle Karten zeigen';$('offen').setAttribute('aria-pressed',offen);
