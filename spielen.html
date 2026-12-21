@@ -1724,7 +1724,7 @@ const shuffle=()=>{const a=ALL.slice();for(let i=a.length-1;i>0;i--){const j=Mat
 /* Das nächste Spiel wird schon verteilt und vom zweiten Rechner gespielt. So steht der Vergleich von der ersten Karte an fest */
 function vorrat(){const i=P.nr+1;if(i>=ANZ()||fest(i))return;if(!P.next||P.next.nr!==i)P.next={nr:i,hands:shuffle()};rechne(i,P.next.hands,(P.fore+i)%4)}
 /* Beim ersten Spiel kurz warten, bis der Vergleich bereit ist. Solange du gleich spielst wie der Computer, spielen dann auch die anderen genau gleich */
-const bereit=async()=>{for(let i=0;i<35&&!d.ueb&&!mv.length&&!ref();i++)await sleep(200)};
+const bereit=async()=>{for(let i=0;i<0&&!d.ueb&&!mv.length&&!ref();i++)await sleep(200)};
 function deal(hands,ueb){tok++;schau=null;const V=fest(P.nr);if(V)hands=V.hands;d={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),hands,fore:(P.fore+P.nr)%4,tr:null,by:null};mv=[];log={};fo={};ev=null;show=null;tip=false;bidP=null;phase='bid';if(ueb){d.tal=1;d.ueb=1}else{rechne(P.nr,d.hands,d.fore);vorrat()}run()}
 function fail(){phase='err';draw()}
 /* Ablauf bis der Mensch dran ist */
@@ -1732,14 +1732,14 @@ async function run(){const t=++tok,live=()=>t===tok;try{
  if(phase==='bid'&&!d.by){ /* Trumpfwahl: Vorhand, nach Schieben der Partner */
   const who=d.by0==='P'?(d.fore+2)%4:d.fore,w2=d.by0==='P'?2:0;
   if(mensch(who)){bidP=ask({k:'bid',hand:d.hands[who],who:w2,ms:2600});bidP.catch(()=>{});draw();return}
-  draw();await bereit();if(!live())return;const bw=bidwie(),[r]=await Promise.all([bw?[{t:bw}]:ask({k:'bid',hand:d.hands[who],who:w2,ms:1100}),sleep(1100)]);if(!live())return;
+  draw();await bereit();if(!live())return;const bw=bidwie(),[r]=await Promise.all([bw?[{t:bw}]:ask({k:'bid',hand:d.hands[who],who:w2,ms:400}),sleep(500)]);if(!live())return;
   const wahlPC=bw||zufallAnsage(r);if(wahlPC==='P'){d.by0='P';draw();await sleep(900);if(live())run();return}
   d.tr=wahlPC;d.by=d.by0||'M';phase='said';draw();await sleep(1500);if(!live())return;phase='play'}
  if(phase==='said')phase='play';
  for(;;){const s=st();if(s.done){finish();return}
   if(phase==='trick')return;
   if(mensch(s.turn)){tip=false;ev=ask({k:'cards',d:pub(),mv:mv.slice(),hand:s.h[s.turn],ms:650});ev.catch(()=>{});draw();return}
-  draw();await bereit();if(!live())return;const vor=gleichwie(),[c]=await Promise.all([vor||ask({k:'play',d:pub(),mv:mv.slice(),hand:s.h[s.turn],ms:600}),sleep(650)]);if(!live())return;add(c)}
+  draw();await bereit();if(!live())return;const vor=gleichwie(),[c]=await Promise.all([vor||ask({k:'play',d:pub(),mv:mv.slice(),hand:s.h[s.turn],ms:600}),sleep(400)]);if(!live())return;add(c)}
  }catch(e){if(live())fail()}}
 function add(c){mv.push(c);merken();if(mv.length%4===0)keepGame();if(mv.length%4===0&&mv.length<36)phase='trick';if(mv.length%4===0&&mv.length<36)draw()}
 async function mine(c){const s=st(),wer=s.turn;if(phase!=='play'||!mensch(wer)||s.done||!legal(s.h[wer],s.cur?s.cur.m:[],d.tr).includes(c))return;
