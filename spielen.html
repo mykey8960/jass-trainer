@@ -19,7 +19,7 @@ button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px soli
 .btn:disabled{opacity:.5;cursor:default}.go{background:var(--gold);border-color:var(--gold);color:#1d1606;font-weight:700}
 .mut{color:var(--mut)}.small{font-size:15px}[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.imp{max-width:640px;margin:10px auto 0;text-align:left;font-size:15px}.imp summary{cursor:pointer;text-align:center;color:var(--mut);min-height:32px}.imp div{padding:6px 4px}.imp p{margin:0 0 10px}.cop{margin:12px 0 0;font-size:14px;color:var(--mut)}.spo{padding:18px max(5vw,16px) 28px;text-align:center}.spo a{display:inline-flex;flex-direction:column;align-items:center;gap:6px;color:inherit;text-decoration:none;font-size:15px}.spo img{display:block;height:44px;width:auto;max-width:220px;background:#fff;border-radius:8px;padding:7px 14px;border:1px solid var(--line)}.spo a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.seg{display:inline-flex;border:1px solid var(--line);border-radius:26px;padding:3px;background:var(--card)}.seg a{display:inline-flex;align-items:center;color:var(--ink);text-decoration:none;padding:6px 18px;border-radius:999px;min-height:40px;font-weight:600}.seg a[aria-current]{background:var(--felt);color:#fff}
+.imp{max-width:640px;margin:10px auto 0;text-align:left;font-size:15px}.imp summary{cursor:pointer;text-align:center;color:var(--mut);min-height:32px}.imp div{padding:6px 4px}.imp p{margin:0 0 10px}.cop{margin:12px 0 0;font-size:14px;color:var(--mut)}.spo{padding:18px max(5vw,16px) 28px;text-align:center}.spo a{display:inline-flex;flex-direction:column;align-items:center;gap:6px;color:inherit;text-decoration:none;font-size:15px}.spo img{display:block;height:44px;width:auto;max-width:220px;background:#fff;border-radius:8px;padding:7px 14px;border:1px solid var(--line)}.spo a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.lbar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}.lbar i{display:block;height:100%;background:var(--felt);border-radius:99px;transition:width .4s}.lsch{list-style:none;padding:0;margin:10px 0 0;font-size:15px;color:var(--mut)}.lsch li{margin:2px 0}.lsch .fertig{color:var(--ok)}.lsch .jetzt{color:var(--ink);font-weight:600}.seg{display:inline-flex;border:1px solid var(--line);border-radius:26px;padding:3px;background:var(--card)}.seg a{display:inline-flex;align-items:center;color:var(--ink);text-decoration:none;padding:6px 18px;border-radius:999px;min-height:40px;font-weight:600}.seg a[aria-current]{background:var(--felt);color:#fff}
 </style>
 </head>
 <body><div class="wrap">
@@ -44,7 +44,7 @@ button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px soli
 .bids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px auto;max-width:560px}.bids .btn{display:flex;gap:8px;align-items:center;justify-content:center;color:#1d1a14;background:#fffdf7;min-height:52px;padding:6px 10px}.bids svg{width:22px;height:22px;flex:none}.bids [data-b=P]{grid-column:1/-1}
 @media(max-width:480px){.bids{grid-template-columns:repeat(2,minmax(0,1fr))}.k{width:calc((100% - 24px)/5)}.seat{font-size:15px;padding:4px 2px}}
 </style>
-<p id="warte" class="box">Dein Konto wird geladen …</p><main class="main" id="haupt" hidden>
+<div id="warte" class="box" role="status">Dein Konto wird geladen …</div><main class="main" id="haupt" hidden>
 <section class="felt" aria-label="Jasstisch"><div class="bar"><span id="info">Karten werden gemischt …</span><span id="pts"></span></div><div class="tab" id="tab"></div><div class="me" id="me" role="status"></div><div class="hand" id="hand"></div><div id="ich" class="ich"></div><div class="act" id="act"></div></section>
 <style>
 .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}.box+.box{margin-top:12px}.box h2{font-size:22px}
@@ -1894,20 +1894,30 @@ PN[0]=WEB?WEB.nick.slice(0,14):store.get('nick','Max');if(WEB){$('shin').textCon
 };
 /* ---------- Anbindung an Anmeldung und Datenbank ---------- */
 (()=>{const W=document.getElementById('warte'),sag=t=>{W.hidden=false;W.textContent=t};let an=false;
+/* Fortschritt beim Laden: drei Schritte mit Balken, damit niemand denkt, die Seite hänge */
+const SCHR=['Anmeldung wird geprüft','Dein Konto wird geladen','Deine Runden werden geholt','Der Computer setzt sich an den Tisch'];
+const schritt=i=>{W.hidden=false;W.innerHTML=`<p style="margin:0 0 10px;font-weight:600">${SCHR[i]} …</p><div class="lbar" role="progressbar" aria-valuemin="0" aria-valuemax="${SCHR.length}" aria-valuenow="${i+1}"><i style="width:${Math.round((i+1)/SCHR.length*100)}%"></i></div><ol class="lsch">${SCHR.map((t,k)=>`<li class="${k<i?'fertig':k===i?'jetzt':''}">${k<i?'✓ ':''}${t}</li>`).join('')}</ol><p class="small" style="margin:8px 0 0">Das dauert meist nur ein paar Sekunden.</p>`};
+schritt(0);
 BE.watch(async u=>{
  if(!u){location.replace('./');return}
  if(an)return;an=true;
  try{
-  const[{prof},{tk,frei},rd,max]=await Promise.all([BE.laden(),BE.spTurnier().catch(()=>({tk:'beide',frei:[]})),BE.spRunden().catch(()=>[]),BE.admin()]);
+  schritt(1);
+  /* Die Runden laufen im Hintergrund weiter. Ist hier schon eine Runde angefangen, wartet die Seite nicht lange darauf */
+  const rdP=BE.spRunden().catch(()=>[]);
+  const[{prof},{tk,frei},max]=await Promise.all([BE.laden(),BE.spTurnier().catch(()=>({tk:'beide',frei:[]})),BE.admin()]);
   if(!prof||!prof.regeln){location.replace('./');return}
   /* Spielen geht erst nach 30 gelösten Übungen, egal mit welchem Erfolg. Max darf immer, und wen er im Report freischaltet */
   const SOLL=30,hat=prof.n||0;
   if(!max&&!frei.includes(u.uid)&&hat<SOLL){W.innerHTML=`<h2>Zuerst üben, dann spielen</h2><p>Spielen kannst du, sobald du ${SOLL} Übungen gelöst hast. Wie gut du sie gelöst hast, spielt keine Rolle.</p><p><b>${hat} von ${SOLL} Übungen gelöst</b>, es ${SOLL-hat===1?'fehlt noch eine':'fehlen noch '+(SOLL-hat)}.</p><p><a class="btn go" style="display:inline-block;text-decoration:none" href="./">Weiter üben</a></p>`;return}
   const K='jasschule-'+u.uid+'-',get=(k,f)=>{try{return JSON.parse(localStorage.getItem(K+k))??f}catch(e){return f}},set=(k,v)=>{try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}};
+  schritt(2);
+  let rd=await Promise.race([rdP,new Promise(z=>setTimeout(()=>z(null),get('runde',null)?1200:15000))]);const spaet=!rd;if(!rd)rd=[];
+  schritt(3);
   const karten=y=>Object.fromEntries(['ko','nm','h','m','cm','ct','cb'].filter(k=>y[k]).map(k=>[k,y[k]]));
   /* Statistik von anderen Geräten ergänzen */
-  const L=get('stat',[]),da=new Set(L.map(x=>x.r+'/'+x.i));
-  for(const r of rd)for(const g of r.g||[])if(!da.has(r.id+'/'+g.i))L.push({r:r.id,i:g.i,a:r.art,k:r.tk,tid:r.tid,at:g.at,t:g.t,by:g.by,f:g.f,w:g.w,c:g.c,...karten(g)});
+  const ergaenze=(L,rd)=>{const da=new Set(L.map(x=>x.r+'/'+x.i));for(const r of rd)for(const g of r.g||[])if(!da.has(r.id+'/'+g.i))L.push({r:r.id,i:g.i,a:r.art,k:r.tk,tid:r.tid,at:g.at,t:g.t,by:g.by,f:g.f,w:g.w,c:g.c,...karten(g)});return L};
+  const L=ergaenze(get('stat',[]),rd);
   /* Runden von früher, bei denen die Karten noch nicht mitgespeichert wurden, aus den aufgehobenen Spielen ergänzen */
   const A=get('akten',{}),RF={},NA={},KO={},neu=new Set;for(const k of['runde','runde-n','runde-t']){const P=(get(k,null)||{}).P;if(P)RF[P.id]=P.ref||{},NA[P.id]=P.nm,KO[P.id]=JSON.stringify({o:P.ord||null,f:P.fore,N:P.nm})}
   for(const x of L)if(!x.i&&!x.ko&&KO[x.r]){x.ko=KO[x.r];neu.add(x.r)}
@@ -1940,6 +1950,7 @@ BE.watch(async u=>{
   window.WEB={uid:u.uid,nick:prof.nick,tk,max,runde:id=>{const l=get('senden',[]);if(!l.includes(id))set('senden',[...l,id]);senden()},raus:async()=>{senden();for(let i=0;i<30&&laeuft;i++)await new Promise(r=>setTimeout(r,100));await BE.logout();location.replace('./')},feedback:BE.spFeedback,rangliste:BE.spRangliste};
   setInterval(()=>{if(get('senden',[]).length)senden()},20000);senden();
   W.hidden=true;document.getElementById('kn').hidden=false;document.getElementById('haupt').hidden=false;SPIEL();
+  if(spaet)rdP.then(rd=>{const L=ergaenze(get('stat',[]),rd);L.sort((a,b)=>a.at-b.at);set('stat',L)});
  }catch(e){console.warn(e);an=false;sag('Deine Daten konnten nicht geladen werden. Prüfe dein Internet und lade die Seite neu.')}
 })})();
 </script>
