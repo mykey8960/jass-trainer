@@ -1900,8 +1900,8 @@ BE.watch(async u=>{
  try{
   const[{prof},{tk,frei},rd,max]=await Promise.all([BE.laden(),BE.spTurnier().catch(()=>({tk:'beide',frei:[]})),BE.spRunden().catch(()=>[]),BE.admin()]);
   if(!prof||!prof.regeln){location.replace('./');return}
-  /* Spielen geht erst nach 50 gelösten Übungen, egal mit welchem Erfolg. Max darf immer, und wen er im Report freischaltet */
-  const SOLL=50,hat=prof.n||0;
+  /* Spielen geht erst nach 30 gelösten Übungen, egal mit welchem Erfolg. Max darf immer, und wen er im Report freischaltet */
+  const SOLL=30,hat=prof.n||0;
   if(!max&&!frei.includes(u.uid)&&hat<SOLL){W.innerHTML=`<h2>Zuerst üben, dann spielen</h2><p>Spielen kannst du, sobald du ${SOLL} Übungen gelöst hast. Wie gut du sie gelöst hast, spielt keine Rolle.</p><p><b>${hat} von ${SOLL} Übungen gelöst</b>, es ${SOLL-hat===1?'fehlt noch eine':'fehlen noch '+(SOLL-hat)}.</p><p><a class="btn go" style="display:inline-block;text-decoration:none" href="./">Weiter üben</a></p>`;return}
   const K='jasschule-'+u.uid+'-',get=(k,f)=>{try{return JSON.parse(localStorage.getItem(K+k))??f}catch(e){return f}},set=(k,v)=>{try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}};
   const karten=y=>Object.fromEntries(['ko','nm','h','m','cm','ct','cb'].filter(k=>y[k]).map(k=>[k,y[k]]));
