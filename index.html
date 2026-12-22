@@ -1275,7 +1275,7 @@ firebase/app/dist/esm/index.esm.js:
 <script>
 {
 const SU=['S','H','K','E'],RK=['6','7','8','9','T','U','O','K','A'];
-const NM={fr:{S:'Schaufel',H:'Herz',K:'Kreuz',E:'Ecke'},de:{S:'Schilten',H:'Rosen',K:'Eicheln',E:'Schellen'}};
+const NM={fr:{S:'Schaufel',H:'Herz',K:'Kreuz',E:'Ecke'},de:{S:'Schilten',H:'Rosen',K:'Schellen',E:'Eicheln'}};
 const RN={fr:['6','7','8','9','10','B','D','K','A'],de:['6','7','8','9','10','U','O','K','A']};
 const TOPT=['S','H','K','E','O','U','P'];
 const $=id=>document.getElementById(id);
@@ -1292,9 +1292,9 @@ const tName=t=>t==='O'?'Obenabe':t==='U'?'Undenufe':t==='P'?'Schieben':NM[deck][
 /* Farbzeichen, viewBox 0 0 20 20. Code-Farbe S/H/K/E -> deutsch / französisch */
 const SY={
  dH:'<g><circle cx="10" cy="4.6" r="3.6" fill="#c8302a"/><circle cx="15.2" cy="8.4" r="3.6" fill="#c8302a"/><circle cx="13.2" cy="14.6" r="3.6" fill="#c8302a"/><circle cx="6.8" cy="14.6" r="3.6" fill="#c8302a"/><circle cx="4.8" cy="8.4" r="3.6" fill="#c8302a"/><circle cx="10" cy="10" r="3.4" fill="#f0c33c" stroke="#8a1c18" stroke-width=".6"/><circle cx="10" cy="10" r="1.2" fill="#8a1c18"/></g>',
- dE:'<g><circle cx="10" cy="11" r="7.6" fill="#e2a922" stroke="#6b4a00" stroke-width=".8"/><path d="M2.6 9.2h14.8" stroke="#b5231d" stroke-width="2.2"/><circle cx="10" cy="14.2" r="1.6" fill="#3a2a00"/><path d="M10 14.2v4.2" stroke="#3a2a00" stroke-width="1.2"/><circle cx="10" cy="2.6" r="1.4" fill="#6b4a00"/></g>',
+ dK:'<g><circle cx="10" cy="11" r="7.6" fill="#e2a922" stroke="#6b4a00" stroke-width=".8"/><path d="M2.6 9.2h14.8" stroke="#b5231d" stroke-width="2.2"/><circle cx="10" cy="14.2" r="1.6" fill="#3a2a00"/><path d="M10 14.2v4.2" stroke="#3a2a00" stroke-width="1.2"/><circle cx="10" cy="2.6" r="1.4" fill="#6b4a00"/></g>',
  dS:'<g><path d="M3 2.5h14v6.8c0 5.2-3.8 8.2-7 9.4-3.2-1.2-7-4.2-7-9.4z" fill="#22408a" stroke="#0d1d44" stroke-width=".7"/><path d="M3 7.6h14" stroke="#f0c33c" stroke-width="2.4"/><path d="M10 2.5v16" stroke="#f0c33c" stroke-width="1.6"/></g>',
- dK:'<g><path d="M10 1.2v2.6" stroke="#3f5a12" stroke-width="1.4"/><path d="M4.2 8.6c0-3 2.6-4.6 5.8-4.6s5.8 1.6 5.8 4.6z" fill="#6b4220" stroke="#3a220d" stroke-width=".6"/><path d="M5 8.6h10c0 5-2.2 9.2-5 10.2-2.8-1-5-5.2-5-10.2z" fill="#d79a2b" stroke="#7a5212" stroke-width=".6"/></g>',
+ dE:'<g><path d="M10 1.2v2.6" stroke="#3f5a12" stroke-width="1.4"/><path d="M4.2 8.6c0-3 2.6-4.6 5.8-4.6s5.8 1.6 5.8 4.6z" fill="#6b4220" stroke="#3a220d" stroke-width=".6"/><path d="M5 8.6h10c0 5-2.2 9.2-5 10.2-2.8-1-5-5.2-5-10.2z" fill="#d79a2b" stroke="#7a5212" stroke-width=".6"/></g>',
  fH:'<path d="M10 18C3 12.6 1.4 9.4 1.4 6.4 1.4 3.6 3.6 1.6 6 1.6c1.8 0 3.2 1 4 2.4.8-1.4 2.2-2.4 4-2.4 2.4 0 4.6 2 4.6 4.8 0 3-1.6 6.2-8.6 11.6z" fill="#c8302a"/>',
  fE:'<path d="M10 1L17.4 10 10 19 2.6 10z" fill="#c8302a"/>',
  fS:'<path fill="#1d1d1b" d="M10 1.4C6 6 2 8.6 2 11.8c0 2.4 1.8 4 4 4 1.4 0 2.6-.6 3.2-1.6L8 18.6h4l-1.2-4.4c.6 1 1.8 1.6 3.2 1.6 2.2 0 4-1.6 4-4C18 8.6 14 6 10 1.4z"/>',
