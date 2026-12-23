@@ -1396,21 +1396,11 @@ function stats(){
    «Alles von vorne», «Nicht 100 % wiederholen» oder «Statistik zurücksetzen» wählt.
    Die Reihenfolge wird beim Start festgelegt, dadurch gibt es keine Wiederholungen. */
 let sess=null,ansLoaded=false,resetArm=false;
-/* warn = «Prüfen» wurde gedrückt, obwohl noch etwas fehlt. Dann wird das Fehlende rot angezeigt */
-let warn=false;
-/* Liste der noch fehlenden Antworten: k = Kürzel, x = Text, z = Stelle, an die gesprungen wird */
-function fehlend(){const l=[];
- if(!pick.vt)l.push({k:'vt',x:'Trumpf als Vorhand (Frage 1)',z:'q1'});
- else if(pick.vt!=='P'&&!pick.vc)l.push({k:'vc',x:'die Karte, die du ausspielst (Frage 1, oben auf dem Teppich antippen)',z:'feltSec'});
- if(!pick.gt)l.push({k:'gt',x:'Trumpf, wenn der Partner geschoben hat (Frage 2)',z:'q2'});
- for(const t of PST)if(!pick.pc[t])l.push({k:t,x:`Karte bei ${tName(t)} (Frage 3)`,z:'ps'+t});
- return l}
-const rot=x=>`<p class="mld" style="margin:0 0 12px">${x}</p>`;
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const openList=()=>playList().filter(i=>!answers[i]);
 const badList=()=>playList().filter(i=>answers[i]&&!isPerfect(answers[i]));
 function startSession(list,label=''){sess={queue:shuffle(list),pos:0,res:{},label};resetArm=false;showCur()}
-function showCur(){cur=sess&&sess.queue[sess.pos]||null;const alt=cur&&sess.pk&&sess.pk[cur];pick=alt?JSON.parse(JSON.stringify(alt)):{vt:null,vc:null,gt:null,pc:{}};checked=!!alt;warn=false;render()}
+function showCur(){cur=sess&&sess.queue[sess.pos]||null;const alt=cur&&sess.pk&&sess.pk[cur];pick=alt?JSON.parse(JSON.stringify(alt)):{vt:null,vc:null,gt:null,pc:{}};checked=!!alt;render()}
 function nextHand(){if(!sess){startSession(openList());return}sess.pos++;showCur()}
 function skipHand(){const id=sess.queue.splice(sess.pos,1)[0];sess.queue.push(id);showCur()}
 /* Punkte: Trumpf Vorhand 1, Ausspiel Vorhand 1 (entfällt, wenn richtig geschoben),
@@ -1433,22 +1423,19 @@ function renderPlay(){
  const sol=checked?arr(h.vh.c):[];
  $('hand').innerHTML=sortHand(h.cards).map(c=>cardHtml(c,{pick:!checked&&pick.vt&&pick.vt!=='P',sel:!checked&&pick.vc===c,sol:checked&&sol.includes(c),mine:checked&&pick.vc===c,falsch:checked&&pick.vc===c&&!sol.includes(c)})).join('');
  const mk=(t,sel,grp,solT)=>optHtml(t,sel,grp,checked?(hit(solT,t)?'ok':t===sel?'no':'')+(t===sel?' mine':''):'');
- const fl=checked?[]:fehlend(),fk=k=>warn&&fl.some(f=>f.k===k);
- if(fk('vc'))$('hand').insertAdjacentHTML('beforeend','<p style="grid-column:1/-1;margin:8px 0 0;font-weight:700;color:#ffd75e">Hier fehlt noch etwas: Tippe die Karte an, die du ausspielst.</p>');
- let html=`<div class="q" id="q1"><h2>1 · Du bist Vorhand</h2>${fk('vt')?rot('Bitte wähle noch einen Trumpf oder «Schieben».'):''}<p class="hint">Was machst du Trumpf – oder schiebst du?</p><div class="opts">${TOPT.map(t=>mk(t,pick.vt,'vt',h.vh.t)).join('')}</div>`;
+ let html=`<div class="q"><h2>1 · Du bist Vorhand</h2><p class="hint">Was machst du Trumpf – oder schiebst du?</p><div class="opts">${TOPT.map(t=>mk(t,pick.vt,'vt',h.vh.t)).join('')}</div>`;
  if(pick.vt&&pick.vt!=='P')html+=`<p class="hint" style="margin:14px 0 0">Welche Karte spielst du aus? <b>${pick.vc?esc(cName(pick.vc)):'Tippe eine Karte auf dem Teppich an.'}</b></p>`;
  if(checked){const vOk=hit(h.vh.t,pick.vt);
   html+=`<div class="res" style="margin-top:12px"><div class="ln"><span class="lab">Trumpf</span><span>${mark(vOk)} – Lösung: <b>${esc(tNames(h.vh.t))}</b></span></div>
   ${vTr(h.vh)?`<div class="ln"><span class="lab">Ausspiel</span><span>${needC(h,pick)?mark(vOk&&hit(h.vh.c,pick.vc))+' – Lösung:':`Bei ${esc(tName(vTr(h.vh)))}:`} <b>${esc(cNames(h.vh.c))}</b></span></div>`:''}
   ${h.vh.n?`<div class="ln"><span class="lab">Begründung</span><span class="note">${esc(h.vh.n)}</span></div>`:''}</div>`}
- html+=`</div><div class="q" id="q2"><h2>2 · Dein Partner hat geschoben</h2>${fk('gt')?rot('Bitte wähle noch einen Trumpf.'):''}<p class="hint">Was machst du Trumpf? Ausspielen tut dein Partner.</p><div class="opts">${TOPT.slice(0,6).map(t=>mk(t,pick.gt,'gt',h.gs.t)).join('')}</div>`;
+ html+=`</div><div class="q"><h2>2 · Dein Partner hat geschoben</h2><p class="hint">Was machst du Trumpf? Ausspielen tut dein Partner.</p><div class="opts">${TOPT.slice(0,6).map(t=>mk(t,pick.gt,'gt',h.gs.t)).join('')}</div>`;
  if(checked)html+=`<div class="res" style="margin-top:12px"><div class="ln"><span class="lab">Trumpf</span><span>${mark(hit(h.gs.t,pick.gt))} – Lösung: <b>${esc(tNames(h.gs.t))}</b></span></div>${h.gs.n?`<div class="ln"><span class="lab">Begründung</span><span class="note">${esc(h.gs.n)}</span></div>`:''}</div>`;
  html+=`</div><div class="q"><h2>3 · Du hast geschoben – der Partner macht Trumpf</h2><p class="hint">Du bist Vorhand und spielst aus. Welche Karte bei jedem der 6 Trümpfe?</p>
  ${PST.map(t=>{const ps=h.ps[t].c,me=pick.pc[t];
-  return `<div class="psr" id="ps${t}"><div><b>${tIcon(t)} ${esc(tName(t))}</b>${fk(t)?'<br><span class="mark no">Fehlt noch</span>':''}${checked?`<br>${mark(hit(ps,me))}`:''}</div><div><div class="mini">${sortHand(h.cards).map(c=>miniHtml(c,'pc',t,me===c,checked?(hit(ps,c)?'ok':c===me?'no':'')+(c===me?' mine':''):'',checked)).join('')}</div>${checked&&h.ps[t].n?`<p class="note" style="margin:6px 0 0">${esc(h.ps[t].n)}</p>`:''}</div></div>`}).join('')}</div>`;
- if(!checked){
-  if(warn&&fl.length)html+=rot(`Es fehlt noch: ${esc(fl.map(f=>f.x).join(', '))}.`);
-  html+=`<div class="row"><button class="go" id="check">Prüfen</button><button class="ghost" id="skip">Später</button>${sess.pos?'<button class="ghost" id="back">← Vorherige Hand</button>':''}</div>`}
+  return `<div class="psr"><div><b>${tIcon(t)} ${esc(tName(t))}</b>${checked?`<br>${mark(hit(ps,me))}`:''}</div><div><div class="mini">${sortHand(h.cards).map(c=>miniHtml(c,'pc',t,me===c,checked?(hit(ps,c)?'ok':c===me?'no':'')+(c===me?' mine':''):'',checked)).join('')}</div>${checked&&h.ps[t].n?`<p class="note" style="margin:6px 0 0">${esc(h.ps[t].n)}</p>`:''}</div></div>`}).join('')}</div>`;
+ if(!checked){const ready=pick.vt&&pick.gt&&PST.every(t=>pick.pc[t])&&(pick.vt==='P'||pick.vc);
+  html+=`<div class="row"><button class="go" id="check" ${ready?'':'disabled'}>Prüfen</button><button class="ghost" id="skip">Später</button>${sess.pos?'<button class="ghost" id="back">← Vorherige Hand</button>':''}</div>`}
  else{const a=sess.res[cur];
   html+=`<div class="q"><div class="row" style="justify-content:space-between"><h2>Ergebnis</h2><span class="score">${a.pts} / ${a.max}</span></div><p class="leg"><span><i style="outline:4px solid #2e9e57"></i>✓ deine Wahl, richtig</span><span><i style="outline:4px solid #c0392b"></i>✗ deine Wahl, falsch</span><span><i style="outline:3px dashed #2e9e57"></i>so wäre es richtig</span></p>
   <div class="row" style="margin-top:12px">${sess.pos?'<button class="ghost" id="back">← Vorherige Hand</button>':''}<button class="go" id="next">${sess.pos+1<sess.queue.length?'Nächste Hand':'Zur Auswertung'}</button></div></div>`}
@@ -1613,7 +1600,7 @@ const TID='T1',spArt=x=>x.art==='t'?(x.tk==='gleich'?'Turnier, gleiche Karten':'
 const vz=x=>(x>0?'+':x<0?'−':'±')+Math.abs(x),spNick=id=>R.find(u=>u.id===id)?.nick||'gelöschtes Konto';
 const sterne=s=>s?`<span class="sp3" role="img" aria-label="${+s} von 5 Sternen">${'★'.repeat(+s)}${'☆'.repeat(5-s)}</span>`:'<span class="small">keine Sterne</span>';
 const rundenTab=(l,mitNick)=>`<div class="scr"><table><thead><tr>${mitNick?'<th>Nickname</th>':''}<th>Art</th><th class="z">Spiele</th><th class="z">Punkte</th><th class="z">±</th><th>Zuletzt</th></tr></thead><tbody>${l.map(x=>`<tr>${mitNick?`<td><button class="lk" data-u="${esc(x.uid)}">${esc(spNick(x.uid))}</button></td>`:''}<td>${spArt(x)}</td><td class="z">${+x.n} von ${x.art==='t'?48:12}</td><td class="z">${+x.w}</td><td class="z">${x.g.some(g=>g.c!==null)?vz(x.v-x.c):'–'}</td><td>${dz(x.last)}</td></tr>`).join('')}</tbody></table></div>`;
-async function spielRep(neu){const B=$('rSpiel');if(!B)return;if(!SPD||neu){B.innerHTML='<div class="q"><h2>Spielen</h2><p>Wird geladen …</p></div>';try{const[r,f,g,t]=await Promise.all([BE.spAlle('runden'),BE.spAlle('feedback'),BE.spRangliste(TID),BE.spTurnier()]);SPD={r:r.sort((a,b)=>b.last-a.last),f:f.sort((a,b)=>b.at-a.at),g:g.concat([{nick:'🤖 Computer · Dez. 2026',w:3529,c:3529,v:1,at:1797897600000}]).sort((a,b)=>b.w-a.w||a.at-b.at),t:t.tk,frei:t.frei}}catch(e){console.warn(e);B.innerHTML=`<div class="q"><h2>Spielen</h2><p class="mld">Nicht geladen. Sind die neuen Datenbank-Regeln schon veröffentlicht? ${esc(ftext(e))}</p></div>`;return}if(!$('rSpiel'))return spielRep()}
+async function spielRep(neu){const B=$('rSpiel');if(!B)return;if(!SPD||neu){B.innerHTML='<div class="q"><h2>Spielen</h2><p>Wird geladen …</p></div>';try{const[r,f,g,t]=await Promise.all([BE.spAlle('runden'),BE.spAlle('feedback'),BE.spRangliste(TID),BE.spTurnier()]);SPD={r:r.sort((a,b)=>b.last-a.last),f:f.sort((a,b)=>b.at-a.at),g:g.concat([{nick:'🤖 Computer · Dez. 2026',w:3460,c:3460,v:1,at:1797897600000}]).sort((a,b)=>b.w-a.w||a.at-b.at),t:t.tk,frei:t.frei}}catch(e){console.warn(e);B.innerHTML=`<div class="q"><h2>Spielen</h2><p class="mld">Nicht geladen. Sind die neuen Datenbank-Regeln schon veröffentlicht? ${esc(ftext(e))}</p></div>`;return}if(!$('rSpiel'))return spielRep()}
  const {r,f,g,t}=SPD,st=f.filter(x=>x.s>0),fertig=k=>r.filter(x=>x.art==='t'&&x.tk===k&&x.n===48).length,l=spAlleR?r:r.slice(0,20);
  $('rSpiel').innerHTML=`<div class="q"><h2>Spielen</h2><p class="hint">± ist der Unterschied zum Computer, der die gleichen Karten gespielt hat.</p><dl class="kz"><div><dt>gespielte Spiele</dt><dd>${r.reduce((a,x)=>a+x.n,0)}</dd></div><div><dt>Spieler</dt><dd>${new Set(r.map(x=>x.uid)).size}</dd></div><div><dt>fertige Turniere, gleiche Karten</dt><dd>${fertig('gleich')}</dd></div><div><dt>fertige Turniere, zufällige Karten</dt><dd>${fertig('zufall')}</dd></div></dl>
  <label class="lb" for="tkw">Welches Turnier können die Spieler wählen?</label><select class="fld" id="tkw" style="max-width:340px">${[['beide','Beide Varianten'],['gleich','Nur gleiche Karten für alle'],['zufall','Nur zufällige Karten']].map(([k,n])=>`<option value="${k}" ${t===k?'selected':''}>${n}</option>`).join('')}</select><p class="small" id="tkm" role="status" style="min-height:22px;margin:4px 0 0">Gilt beim nächsten Öffnen der Seite. Angefangene Turniere laufen weiter.</p>
@@ -1722,10 +1709,7 @@ $('decks').onclick=e=>{const b=e.target.closest('button');if(!b)return;deck=b.da
 $('hand').onclick=e=>{const c=e.target.closest('.card');if(!c||c.disabled)return;pick.vc=c.dataset.c;render()};
 $('panel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||v!=='play'||!prof?.regeln)return;
  if(b.dataset.g){const t=b.dataset.t;if(checked)return;if(b.dataset.g==='vt'){pick.vt=t;if(t==='P')pick.vc=null}else if(b.dataset.g==='gt')pick.gt=t;else pick.pc[t]=b.dataset.c;render();return}
- if(b.id==='check'&&!checked){const f=fehlend();
-  /* Unvollständig: nicht bewerten, sondern zeigen, was fehlt, und zur ersten Stelle springen */
-  if(f.length){warn=true;render();$(f[0].z).scrollIntoView({block:f[0].z==='feltSec'?'start':'center'})}
-  else{saveAnswer();scrollTo(0,0)}}else if(b.id==='next'){nextHand();scrollTo(0,0)}else if(b.id==='back'&&sess&&sess.pos){sess.pos--;showCur();scrollTo(0,0)}else if(b.id==='skip')skipHand();
+ if(b.id==='check'&&!checked){saveAnswer();scrollTo(0,0)}else if(b.id==='next'){nextHand();scrollTo(0,0)}else if(b.id==='back'&&sess&&sess.pos){sess.pos--;showCur();scrollTo(0,0)}else if(b.id==='skip')skipHand();
  else if(b.id==='runOpen')startSession(openList());
  else if(b.id==='runBad'){sichern(()=>BE.runde('wiederholen',{n:badList().length}));startSession(badList(),'Wiederholung · ')}
  else if(b.id==='runAll'){sichern(()=>BE.runde('vonvorne',{n:playList().length}));startSession(playList(),'Von vorne · ')}
