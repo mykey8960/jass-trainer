@@ -94,6 +94,15 @@ input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid
 .fbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}.fb{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}.fb h3{font-size:19px}
 .wa summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;cursor:pointer;padding:6px 0;list-style:none}.wa i{grid-column:1/-1;display:block;height:8px;border-radius:4px;background:var(--line)}.wa i::before{content:"";display:block;height:100%;width:var(--w);border-radius:4px;background:var(--bad)}.wa.ok i::before{background:var(--ok)}.wa p{margin:0 0 6px}
 </style>
+<style>
+#nsD{border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);padding:14px clamp(10px,3vw,20px);width:min(680px,calc(100vw - 16px));max-width:none;max-height:calc(100dvh - 16px);overflow:auto}#nsD::backdrop{background:rgba(0,0,0,.55)}
+.nskopf{display:flex;justify-content:space-between;align-items:center;gap:10px}.nskopf h2{font-size:22px;margin:0}.nsinfo{margin:6px 0 10px;font-size:15px}
+.nst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"a b c" "a d c";gap:8px;align-items:center;background:var(--felt);color:#f4f7f1;border-radius:14px;padding:10px 6px}
+.nspl-a{grid-area:a}.nspl-b{grid-area:b}.nspl-c{grid-area:c}.nspl-d{grid-area:d}.nsp{text-align:center;line-height:1.25;font-size:15px}.nsp small{display:block;font-size:13px;min-height:17px;color:#ffe08a;font-weight:600}
+.nsc{width:58px;aspect-ratio:9/14;margin:4px auto;border-radius:7px;overflow:hidden;background:#fdfcf8;box-shadow:0 2px 5px rgba(0,0,0,.35)}.nsc.leer{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}.nsc.vorn{box-shadow:0 0 0 4px var(--gold)}.nsc>svg{display:block;width:100%;height:100%}
+.nsh{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 9px;font-size:14px;min-height:20px}.nsh svg{width:14px;height:14px;vertical-align:-2px;background-color:#fdfcf8!important}
+.nstxt{text-align:center;margin:10px 0;min-height:26px}.nsb{display:flex;gap:10px}.nsb button{flex:1;min-height:50px}.nss{min-height:60px;margin-top:10px}.nsk{margin:8px 0 2px!important}.nsl{margin:0 0 6px;padding-left:20px;font-size:15px}.nsl li{margin:3px 0}.nsx{color:var(--bad);font-weight:600}
+</style>
 </head>
 <body>
 <header class="band" style="padding-bottom:12px"><div class="wrap top"><div><h1>Jass-Trainer · Schieber</h1><p>Trumpf ansagen und richtig ausspielen</p></div>
@@ -114,7 +123,7 @@ input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid
 <h2 class="zt">Drei Grundsätze zum Mitnehmen</h2><ul class="txl"><li><b>Zähl die Trümpfe.</b> Wie viele sind schon gefallen, und wer kann welche noch haben?</li><li><b>Zwei Trümpfe: Spiel den höheren aus.</b> Die Ausnahme ist der Bauer zu zweit. Dann spielst du den anderen Trumpf.</li><li><b>Den blanken Bauern spielst du nie aus.</b> Eine kleine Karte deiner langen Farbe zeigt ihn dem Partner an.</li></ul>
 <p>Alle Grundsätze liest du nach der Anmeldung, bevor die Übungen beginnen.</p>
 <h2 class="zt">Häufige Fragen</h2><dl class="txd"><dt>Für wen ist der Jass-Trainer?</dt><dd>Für alle, die die Regeln des Schiebers kennen und besser jassen wollen: Anfänger, Hobbyjasser und alle, die sich auf ein Jassturnier vorbereiten.</dd><dt>Was kostet es?</dt><dd>Nichts. Unten auf der Seite steht das Logo unseres Sponsors, sonst gibt es keine Werbung.</dd><dt>Muss ich etwas installieren?</dt><dd>Nein. Der Jass-Trainer läuft im Browser, am Computer und auf dem Handy, mit französischen oder deutschen Karten.</dd><dt>Wozu brauche ich ein Konto?</dt><dd>Damit deine Statistik gespeichert bleibt jede Übung nur einmal kommt, bis du von vorne beginnst, und du nach 30 gelösten Übungen gegen den Computer spielen kannst. E-Mail, Nickname und Passwort genügen.</dd><dt>Stimmen die Lösungen immer?</dt><dd>Beim Jassen gibt es oft mehr als eine gute Karte. Die Lösungen stammen von erfahrenen Jassern. Wo mehrere Karten richtig sind, zählen alle.</dd></dl></div></section></main>
-<footer class="spo"><section class="inv" aria-labelledby="invT"><h2 id="invT">Freunde einladen</h2><p>Kennst du jemanden, der gerne jasst? Schick den Link weiter.</p><div class="invb"><a href="https://wa.me/?text=Hoi%21%20Mit%20dem%20Jass-Trainer%20kannst%20du%20den%20Schieber%20%C3%BCben%20und%20gegen%20den%20Computer%20spielen.%20Gratis%2C%20direkt%20im%20Browser%20und%20mit%20Original-Jasskarten.%20Probier%20es%20aus%3A%20https%3A//mykey8960.github.io/jass-trainer/" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:?subject=Jass-Trainer%3A%20%C3%9Cbe%20den%20Schieber%20gratis&amp;body=Hoi%21%20Mit%20dem%20Jass-Trainer%20kannst%20du%20den%20Schieber%20%C3%BCben%20und%20gegen%20den%20Computer%20spielen.%20Gratis%2C%20direkt%20im%20Browser%20und%20mit%20Original-Jasskarten.%20Probier%20es%20aus%3A%0D%0Ahttps%3A//mykey8960.github.io/jass-trainer/">E-Mail</a><button type="button" id="invK">Link kopieren</button><button type="button" id="invS" hidden>Teilen …</button></div><p id="invM" role="status"></p></section><a href="https://vitafresh.ch/" target="_blank" rel="noopener sponsored"><img src="https://vitafresh.ch/cdn/shop/files/vitafresh-logo-dunkel.svg" alt="" referrerpolicy="no-referrer" onerror="this.remove()"><span>VitaFresh · Sponsor der Seite</span></a><p class="agm">Kartenbilder <a href="https://agm.ch/de/" target="_blank" rel="noopener">mit freundlicher Genehmigung von AGM AGMüller, Neuhausen am Rheinfall</a></p><p class="cop">© 2026 Max Kilcher. Kopieren nur mit Erlaubnis. · Fassung 26.12.2026 · Trainer Nr. 19 · Spielen Nr. 30 · Regeln Nr. 2</p><details class="imp"><summary>Impressum und Haftung</summary><div><p><b>Betreiber</b><br>Max Kilcher, Chlederenweg 21, 4112 Bättwil, Schweiz<br>E-Mail: <a href="mailto:max.kilcher@gmail.com">max.kilcher@gmail.com</a></p><p><b>Art der Seite</b><br>Private, nicht kommerzielle Seite zum Üben des Schieber-Jass. Sie ist gratis und wird es bleiben. Es wird nicht um Geld gespielt.</p><p><b>Haftung für Inhalte</b><br>Lösungen, Begründungen und die Spielweise des Computers sind nach bestem Wissen erstellt, aber ohne Gewähr. Jassen hat viele Hausregeln, und manche Entscheide kann man auch anders sehen. Eine Garantie, dass man durch das Üben besser jasst, gibt es nicht.</p><p><b>Haftung für Links</b><br>Für Inhalte von verlinkten fremden Seiten, zum Beispiel des Sponsors, sind allein deren Betreiber verantwortlich.</p><p><b>Urheberrecht</b><br>Texte, Übungen und Programm gehören Max Kilcher. Die Kartenbilder gehören <a href="https://agm.ch/de/" target="_blank" rel="noopener">AGM AGMüller, Neuhausen am Rheinfall</a>, und werden mit freundlicher Genehmigung verwendet. Sie dürfen nicht kopiert werden.</p><p><b>Datenschutz</b><br>Was gespeichert wird, steht in den häufigen Fragen auf der Startseite.</p></div></details></footer>
+<footer class="spo"><section class="inv" aria-labelledby="invT"><h2 id="invT">Freunde einladen</h2><p>Kennst du jemanden, der gerne jasst? Schick den Link weiter.</p><div class="invb"><a href="https://wa.me/?text=Hoi%21%20Mit%20dem%20Jass-Trainer%20kannst%20du%20den%20Schieber%20%C3%BCben%20und%20gegen%20den%20Computer%20spielen.%20Gratis%2C%20direkt%20im%20Browser%20und%20mit%20Original-Jasskarten.%20Probier%20es%20aus%3A%20https%3A//mykey8960.github.io/jass-trainer/" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:?subject=Jass-Trainer%3A%20%C3%9Cbe%20den%20Schieber%20gratis&amp;body=Hoi%21%20Mit%20dem%20Jass-Trainer%20kannst%20du%20den%20Schieber%20%C3%BCben%20und%20gegen%20den%20Computer%20spielen.%20Gratis%2C%20direkt%20im%20Browser%20und%20mit%20Original-Jasskarten.%20Probier%20es%20aus%3A%0D%0Ahttps%3A//mykey8960.github.io/jass-trainer/">E-Mail</a><button type="button" id="invK">Link kopieren</button><button type="button" id="invS" hidden>Teilen …</button></div><p id="invM" role="status"></p></section><a href="https://vitafresh.ch/" target="_blank" rel="noopener sponsored"><img src="https://vitafresh.ch/cdn/shop/files/vitafresh-logo-dunkel.svg" alt="" referrerpolicy="no-referrer" onerror="this.remove()"><span>VitaFresh · Sponsor der Seite</span></a><p class="agm">Kartenbilder <a href="https://agm.ch/de/" target="_blank" rel="noopener">mit freundlicher Genehmigung von AGM AGMüller, Neuhausen am Rheinfall</a></p><p class="cop">© 2026 Max Kilcher. Kopieren nur mit Erlaubnis. · Fassung 27.12.2026 · Trainer Nr. 20 · Spielen Nr. 31 · Regeln Nr. 2</p><details class="imp"><summary>Impressum und Haftung</summary><div><p><b>Betreiber</b><br>Max Kilcher, Chlederenweg 21, 4112 Bättwil, Schweiz<br>E-Mail: <a href="mailto:max.kilcher@gmail.com">max.kilcher@gmail.com</a></p><p><b>Art der Seite</b><br>Private, nicht kommerzielle Seite zum Üben des Schieber-Jass. Sie ist gratis und wird es bleiben. Es wird nicht um Geld gespielt.</p><p><b>Haftung für Inhalte</b><br>Lösungen, Begründungen und die Spielweise des Computers sind nach bestem Wissen erstellt, aber ohne Gewähr. Jassen hat viele Hausregeln, und manche Entscheide kann man auch anders sehen. Eine Garantie, dass man durch das Üben besser jasst, gibt es nicht.</p><p><b>Haftung für Links</b><br>Für Inhalte von verlinkten fremden Seiten, zum Beispiel des Sponsors, sind allein deren Betreiber verantwortlich.</p><p><b>Urheberrecht</b><br>Texte, Übungen und Programm gehören Max Kilcher. Die Kartenbilder gehören <a href="https://agm.ch/de/" target="_blank" rel="noopener">AGM AGMüller, Neuhausen am Rheinfall</a>, und werden mit freundlicher Genehmigung verwendet. Sie dürfen nicht kopiert werden.</p><p><b>Datenschutz</b><br>Was gespeichert wird, steht in den häufigen Fragen auf der Startseite.</p></div></details></footer>
 <script>
 /* ---------- Freunde einladen ----------
    «Teilen …» öffnet das Teilen-Fenster des Geräts und erscheint nur, wenn der Browser das kann */
@@ -1717,37 +1726,43 @@ const RKAT=[
   ['Böcke gegen Schluss','Noch drei Karten oder weniger','Die Böcke gehören auf den Tisch.','G'],
   ['Keine Unterzüge','Ich habe das Ass der Farbe und spiele aus','Keine kleine Karte derselben Farbe ausspielen.','G'],
   ['Aus einer Folge nie die mittlere','Ich spiele aus','Von Ass und König das Ass, aus einer Folge die oberste oder unterste.','G'],
-  ['Schmieren beim Angeben','Ich gebe an, der Stich gehört sicher dem Partner','Die 10 geben. Auch wenn sie später Bock wäre, sofern noch zwei Karten der Farbe dahinter sind.','G,M','Ä'],
+  ['Schmieren beim Angeben','Ich gebe an, der Stich gehört sicher dem Partner','Die 10 geben. Auch wenn sie später Bock wäre, sofern noch zwei Karten der Farbe dahinter sind.','G,M'],
+  ['König auf das Ass','Jemand hat das Ass ausgespielt, ich habe den König (Trumpfspiel)','Den König nur geben, wenn er blank ist. Mit König und einer kleinen Karte die kleine.','G,M','N'],
+  ['Farbe der Gegner nicht zurückspielen','Ich spiele aus, ein Gegner hat diese Farbe angespielt','Eine andere Farbe bringen. Ausnahmen: eigener Bock, der Partner will die Farbe oder kann sie stechen. Und das Einspielen: Ein Gegner hat sicher als Einziger noch Trumpf und schwache andere Farben, dann gebe ich ihm den Stich.','G','N'],
   ['Kein Ass in fremde Stiche','Der Stich geht sicher an den Gegner','Nie das Ass, lieber König oder 10.','G'],
   ['Ass nie wegwerfen','Ich kann nicht angeben','Ein Ass (Undenufe: die 6) nie wegwerfen und nicht blank stellen, solange es aus einer längeren Farbe geht.','G'],
   ['Zurückspielen','Der Partner hat eine Farbe klein angespielt','Diese Farbe zurückspielen. Spielt er ein Ass, ist das kein Wunsch zum Zurückspielen.','G,M']]},
  {g:'Ansager (Vorhand oder nach dem Schieben)',r:[
   ['Bauer zuerst','Bauer mit drei oder mehr weiteren Trümpfen','Als erste Karte den Bauer.','G'],
-  ['Bauer zu dritt mit Nell','Ich habe Bauer, Nell und einen weiteren Trumpf angesagt','Bauer zu dritt ist eher schwach, darum braucht es das Nell. Zuerst das Nell spielen, der Bauer bleibt.','G','N'],
+  ['Bauer zu dritt mit Nell','Ich habe Bauer, Nell und einen weiteren Trumpf angesagt','Bauer zu dritt ist eher schwach, darum braucht es das Nell. Zuerst das Nell spielen, der Bauer bleibt.','G'],
   ['Trumpf ziehen','Die Gegner können noch zwei oder mehr Trümpfe haben, es ist noch nichts geklärt','Nachziehen, kein Ass offerieren.','G,M'],
+  ['Mindestens einmal nachziehen','Nach meinem Bauer sind noch Trümpfe draussen. Oder nach dem Nell noch drei oder mehr, und ich habe den Bauer','Nochmals Trumpf, statt ein Ass zu spielen. Nicht, wenn die Gegner sicher keinen Trumpf mehr haben.','G,M','N'],
+  ['Den letzten König jagen','Nur noch der Trumpf-König ist draussen, mein Partner hat ihn nicht, ich habe zwei kleinere Trümpfe und einen Bock','Mit einem kleinen Trumpf herausholen.','G,M','N'],
   ['Nachziehen mit der Dame','Bauer gespielt, ich habe Ass, König, Dame, das Nell ist noch draussen','Weiterziehen ist richtig, Abwarten auch. Bauchentscheid.','M'],
   ['Mit Trumpf schauen','Wir haben alle Trümpfe, ich habe keinen Bock mehr und unsichere Farben','Ein- bis zweimal den höchsten Trumpf spielen und schauen, was der Partner wegwirft. Klar spielen, nicht die 10.','G,M'],
-  ['Letzten hohen Trumpf nicht jagen','Nur noch ein Trumpf draussen, und er ist höher als meine','Zuerst Asse und Böcke. Sticht er, ist mein Trumpf danach Bock.','G'],
-  ['Nell-Ass-Folge','Ich spiele mit den drei höchsten Trümpfen. Nach vier gefallenen Trümpfen sind noch drei draussen','Das Ass spielen (der Bauer muss nicht angeben) oder den Bauer, damit es für den Partner eindeutig ist. Beides ist nicht falsch.','G','Ä']]},
+  ['Letzten hohen Trumpf nicht jagen','Nur noch ein Trumpf draussen, und er ist höher als meine','Zuerst Asse und Böcke. Sticht er, ist mein Trumpf danach Bock. Ausnahme: der König beim Gegner, siehe oben.','G','Ä'],
+  ['Nell-Ass-Folge','Ich spiele mit den drei höchsten Trümpfen. Nach vier gefallenen Trümpfen sind noch drei draussen','Das Ass spielen (der Bauer muss nicht angeben) oder den Bauer, damit es für den Partner eindeutig ist. Beides ist nicht falsch.','G']]},
  {g:'Partner des Ansagers',r:[
-  ['Ausspielen nach dem Schieben','Ich habe geschoben, der Partner hat Trumpf gemacht, ich spiele aus','Ein Trumpf: sofort (ausser dem blanken Bauer). Zwei: den höheren (ausser Bauer zu zweit). Nell: das Nell. Bauer zu dritt oder zu viert: den Bauer. Drei mit Ass: einen kleinen.','G','Ä'],
-  ['Stiller Bauer','Mein einziger Trumpf ist der Bauer','Den blanken Bauer nie ausspielen. Eine kleine Karte anspielen, am liebsten aus der starken Farbe. Im Zweifel lieber eine 6 als eine Dame, auch aus einer schwachen Farbe.','G','N'],
-  ['Ohne Trumpf ausspielen','Ich habe geschoben und keinen Trumpf','Die starke Farbe anspielen (in der Regel mind. 3, besser 4 Karten; Ass zu zweit nicht anspielen). Aus Ass–König (3+) den König, aus Ass–Dame (3+) die Dame, aus König–Dame–Bauer den König (nicht den Bauer anzeigen, wenn man nicht stark ist; bei Dame–Bauer–6 lieber die Dame). Keine Volle (Ass oder 10) direkt ausspielen, um den Partner nicht unter Druck zu setzen.','G','N'],
-  ['Böcke vor dem Zurückspielen','Der Ansager hat Trumpf gezogen, oder die Gegner haben wohl keinen Trumpf mehr','Zuerst die eigenen sicheren Böcke spielen, auch ein einzelnes Ass. Die angespielte Farbe des Partners erst zurück, wenn kein Bock mehr da ist. Der Ansager sucht, wo ich stark bin.','G,M','Ä'],
+  ['Ausspielen nach dem Schieben','Ich habe geschoben, der Partner hat Trumpf gemacht, ich spiele aus','Ein Trumpf: sofort (ausser dem blanken Bauer). Zwei: den höheren (ausser Bauer zu zweit). Nell: das Nell. Bauer zu dritt oder zu viert: den Bauer. Drei mit Ass: einen kleinen.','G'],
+  ['Stiller Bauer','Mein einziger Trumpf ist der Bauer','Den blanken Bauer nie ausspielen. Eine kleine Karte anspielen, am liebsten aus der starken Farbe. Im Zweifel lieber eine 6 als eine Dame, auch aus einer schwachen Farbe.','G'],
+  ['Ohne Trumpf ausspielen','Ich habe geschoben und keinen Trumpf','Die starke Farbe anspielen (in der Regel mind. 3, besser 4 Karten; Ass zu zweit nicht anspielen). Aus Ass–König (3+) den König, aus Ass–Dame (3+) die Dame, aus König–Dame–Bauer den König (nicht den Bauer anzeigen, wenn man nicht stark ist; bei Dame–Bauer–6 lieber die Dame). Keine Volle (Ass oder 10) direkt ausspielen, um den Partner nicht unter Druck zu setzen.','G'],
+  ['Böcke vor dem Zurückspielen','Der Ansager hat Trumpf gezogen, oder die Gegner haben wohl keinen Trumpf mehr','Zuerst die eigenen sicheren Böcke spielen, auch ein einzelnes Ass. Die angespielte Farbe des Partners erst zurück, wenn kein Bock mehr da ist. Der Ansager sucht, wo ich stark bin.','G,M'],
+  ['Trumpf-10 schmieren','Der Partner liegt im Trumpfstich sicher vorne: mit dem Bauer, oder mit dem Nell und ich habe selbst den Bauer','Die 10 geben, spätestens auf den Bauer. Sie ist gleich stark wie die 8. Gilt auch für den Ansager, wenn der Partner das Nell bringt.','G,M','N'],
   ['Nell des Partners','Der Partner liegt mit dem Nell vorne','Nie mit dem Bauern abstechen, ausser draussen ist höchstens noch ein kleiner Trumpf.','G']]},
  {g:'Gegenpartei',r:[
   ['Nicht Trumpf ziehen','Ich habe noch zwei Trümpfe','Nicht ziehen, die brauche ich zum Stechen. Mit einem einzigen darf ich, um den Gegner zu schwächen.','G'],
-  ['Druck machen, Trümpfe jagen','Die Trumpfpartei hat noch Trumpf','Hohe Karten spielen, damit sie stechen muss. Spielt man klein an, werfen die Gegner nur ab, für 6 Punkte sticht kaum jemand ausser mit einem Bock. Weiss man, was der Partner hält, muss man auch einmal opfern.','G','Ä'],
+  ['Druck machen, Trümpfe jagen','Die Trumpfpartei hat noch Trumpf','Hohe Karten spielen, damit sie stechen muss. Spielt man klein an, werfen die Gegner nur ab, für 6 Punkte sticht kaum jemand ausser mit einem Bock. Weiss man, was der Partner hält, muss man auch einmal opfern.','G'],
   ['Nell zu zweit heim','Hinter mir kann noch einer mit dem Bauer sitzen','Das Nell nicht stechen, lieber 10 oder Ass geben und Druck machen.','G'],
+  ['Blanker Bauer im ersten Stich','Die Vorhand hat geschoben und spielt das Nell aus, mein einziger Trumpf ist der Bauer','Direkt nach dem Ausspieler nicht stechen. Als Letzter nur, wenn schon eine 10 oder ein Ass im Stich liegt. Sonst bleibt der Bauer versteckt.','G,M','N'],
   ['Trumpf-10','Ich könnte mit der 10 stechen','Nur stechen, wenn der Stich sicher ist.','G'],
   ['Verteidigen','Der Partner hat eine Farbe weggeworfen','Diese Farbe halten. Aus der Farbe, die die Trumpfpartei weggeworfen hat, darf ich eher etwas geben.','G'],
   ['Blanker König','Ich kann nicht angeben und habe einen König blank','Wegwerfen. Er macht kaum einen Stich und zeigt dem Partner: Halte deine Dame.','G']]},
  {g:'Obenabe und Undenufe',r:[
   ['Ass mit König','Erstes Ausspielen','Das Ass (Undenufe: die 6 mit der 7).','G'],
-  ['Blankes Ass, Ass zu zweit','Erstes Ausspielen','Nicht ausspielen, sondern die lange Farbe anspielen.','G','Ä'],
+  ['Blankes Ass, Ass zu zweit','Erstes Ausspielen','Nicht ausspielen, sondern die lange Farbe anspielen.','G'],
   ['Ass in der langen Farbe','Erstes Ausspielen','Das Ass nur mit König oder Dame dahinter (Undenufe: 6 mit 7 oder 8). Sonst klein anspielen.','G'],
-  ['Zwei Asse nach dem Schieben','Der Partner macht Obenabe, ich habe zwei oder mehr Asse','Darauf bauen, dass der Partner die anderen Asse hält: die lange Farbe tief anspielen, mit Bauer den Bauer. Mit Ass und Dame in der langen Farbe bleibt es beim Ass.','G','N'],
-  ['Ass und Dame zu dritt','Erstes Ausspielen','Beides ist möglich. Schwache Beikarten: eher das Ass. Starke Beikarten (weitere Asse): eher tief anspielen.','G','Ä'],
+  ['Zwei Asse nach dem Schieben','Der Partner macht Obenabe, ich habe zwei oder mehr Asse','Darauf bauen, dass der Partner die anderen Asse hält: die lange Farbe tief anspielen, mit Bauer den Bauer. Mit Ass und Dame in der langen Farbe bleibt es beim Ass.','G'],
+  ['Ass und Dame zu dritt','Erstes Ausspielen','Beides ist möglich. Schwache Beikarten: eher das Ass. Starke Beikarten (weitere Asse): eher tief anspielen.','G'],
   ['Lange Farbe ohne Ass','Erstes Ausspielen','Obenabe klein, nicht die 8, mit Bauer und Dame den Bauer. Undenufe hoch oder mit der 9. Keinen Sechser zeigen, wenn die lange Farbe ohne 6 ist.','G'],
   ['Gleiche Stichkraft','Zwei Karten machen gleich viele Stiche','Die mit weniger Punkten: oben die 7 vor der 8, unten die Dame vor dem König.','G'],
   ['Übernehmen','Der Partner bringt die Farbe, die ich angezeigt habe','Mit dem Bock übernehmen.','G'],
@@ -1755,24 +1770,27 @@ const RKAT=[
   ['Verwerfen','Ich kann nicht angeben','Zuerst die schwache Farbe, unter schwachen die blanke Karte. Die 8 nur zum sicheren Partner.','G,M']]},
  {g:'Schlüsse: was die Karten verraten',r:[
   ['Kleinerer Trumpf nach dem Bauer','Einer zieht nach dem Bauer einen kleinen Trumpf','Er hat das Nell nicht.','G'],
+  ['Nell auf den Bauer','Ein Gegner gibt das Nell auf den Bauer','Er hat fast sicher keinen Trumpf mehr.','G,M','N'],
+  ['Trumpf-10 nicht gegeben','Der Partner des Ansagers gibt auf Bauer, Nell oder Ass des Ansagers nicht die 10','Er hat sie nicht. Konnte der Stich noch verloren gehen, ist der Schluss schwächer.','G,M','N'],
+  ['Nur einer kann ihn haben','Alle anderen haben sicher keinen Trumpf mehr','Der letzte Trumpf sitzt sicher bei diesem Gegner.','M','N'],
   ['Ass oder 10 in den Trumpfstich','Einer gibt Trumpf-Ass oder -10 in einen Stich der Gegner (nicht auf den Bauer)','Er hat wohl keinen Trumpf mehr, höchstens den Bauer.','G,M'],
-  ['Kein Stechen auf ein Ass','Ein Gegner wirft auf ein Ass der anderen Partei etwas weg','Er hat wohl keinen Trumpf mehr, höchstens den Bauer. Ausnahme: Wer nicht als Letzter sitzt, hält den Trumpf manchmal bewusst zurück (Nell retten, schlechte Position). Dann ist der Schluss schwächer.','G,M','Ä'],
+  ['Kein Stechen auf ein Ass','Ein Gegner wirft auf ein Ass der anderen Partei etwas weg','Er hat wohl keinen Trumpf mehr, höchstens den Bauer. Ausnahme: Wer nicht als Letzter sitzt, hält den Trumpf manchmal bewusst zurück (Nell retten, schlechte Position). Dann ist der Schluss schwächer.','G,M'],
   ['Wertvollen Stich nicht gestochen','Einer kann als Letzter einen Stich mit 10 oder mehr Punkten nicht abstechen','Er hat wohl keinen Trumpf mehr.','G'],
   ['Weggeworfene Farbe','Einer wirft eine Farbe weg','Dort hat er kaum das Ass. Beim zweiten Mal fast sicher.','G'],
   ['Weggeworfener König','Einer wirft einen König weg','Er hatte ihn meist blank und hat die Farbe nicht mehr.','G'],
-  ['Dem Gegner wenig geben','Einer gibt dem Gegner eine 10 oder ein Ass','Er hat in der Farbe wohl nichts Kleineres mehr. Bei Dame oder König schliesst der Computer nichts: 2 bis 4 Punkte mehr gibt man lieber, als dem Partner ein falsches Zeichen zu geben.','G,R','Ä'],
+  ['Dem Gegner wenig geben','Einer gibt dem Gegner eine 10 oder ein Ass','Er hat in der Farbe wohl nichts Kleineres mehr. Bei Dame oder König schliesst der Computer nichts: 2 bis 4 Punkte mehr gibt man lieber, als dem Partner ein falsches Zeichen zu geben.','G,R'],
   ['Auf den Bauer','Beide geben auf den Bauer Ass oder 10','Daraus schliesst man nichts, man gibt das Ass auch mit dem Nell.','M']]},
  {g:'Abmachungen und Zeichen',r:[
-  ['Gleichfarben-Zeichen','Ich kann nicht angeben, in jedem Spiel (Trumpf, Obenabe, Undenufe)','Rot zeigt Rot, Schwarz zeigt Schwarz: Die weggeworfene Farbe will ich nicht, ich will die andere im gleichen Ton. Die eigene lange Farbe mit dem Ass nie wegwerfen, das wäre ein falsches Zeichen.','G,M','Ä'],
+  ['Gleichfarben-Zeichen','Ich kann nicht angeben, in jedem Spiel (Trumpf, Obenabe, Undenufe)','Rot zeigt Rot, Schwarz zeigt Schwarz: Die weggeworfene Farbe will ich nicht, ich will die andere im gleichen Ton. Die eigene lange Farbe mit dem Ass nie wegwerfen, das wäre ein falsches Zeichen.','G,M'],
   ['Wenn die Farbe im gleichen Ton Trumpf ist','Zum Beispiel Kreuz Trumpf und ich werfe Schaufel weg','Ich bin dort schwach und eher in den roten Farben stark, aber nicht sicher mit beiden Assen.','G'],
-  ['Die 10 der guten Farbe beim Abwerfen','Ich kann nicht angeben und habe zum Beispiel Ass, König, 10','Die 10 nur abwerfen, wenn keine schlechtere Karte mehr da ist und es kein falsches Zeichen gibt. Solange ich anders sauber anzeigen kann, bleibt die 10 geschützt.','G','Ä'],
+  ['Die 10 der guten Farbe beim Abwerfen','Ich kann nicht angeben und habe zum Beispiel Ass, König, 10','Die 10 nur abwerfen, wenn keine schlechtere Karte mehr da ist und es kein falsches Zeichen gibt. Solange ich anders sauber anzeigen kann, bleibt die 10 geschützt.','G'],
   ['Böcke behalten','Ich habe viele Böcke in einer Farbe, der Partner macht Trumpf','Konsequent die andere Farbe wegwerfen, auf den Match spielen.','G'],
   ['Zwei Trümpfe: den höheren','Ich spiele nach dem Schieben aus','Der Partner weiss: genau zwei Trümpfe.','G']]},
  {g:'Bewusst keine feste Regel',r:[
-  ['Stich übernehmen, Stechen in der Mitte','Der Partner liegt vorne, oder ich sitze in der Mitte','Keine feste Regel. Es hängt vom Spielverlauf ab: Hat mein Partner noch Trumpf? Ist es sein letzter? Das entscheidet die Verteilungsrechnung.','G','N']]}];
+  ['Stich übernehmen, Stechen in der Mitte','Der Partner liegt vorne, oder ich sitze in der Mitte','Keine feste Regel. Es hängt vom Spielverlauf ab: Hat mein Partner noch Trumpf? Ist es sein letzter? Das entscheidet die Verteilungsrechnung.','G']]}];
 function vRegelkat(){const H={G:'Grundsatz von Max',M:'aus einer Meldung',R:'aus der Rechnung'};
  return`<div class="q"><h2>Regeln des Jasscomputers</h2><p class="hint">Alle Regeln, nach denen der Computer spielt, geordnet nach Blickrichtung. Jede gilt nur in ihrer Lage. Daneben rechnet der Computer vor jeder Karte viele mögliche Verteilungen durch. Die Regeln helfen ihm dort, wo Rechnen nicht reicht: bei den Zeichen und Abmachungen und bei dem, was die Karten verraten.</p>
- <p class="small">${RKAT.reduce((a,x)=>a+x.r.length,0)} Regeln · Stand Fassung Spielen Nr. 30 · ${RKAT.reduce((a,x)=>a+x.r.filter(r=>r[4]).length,0)} neu oder geändert (gelb markiert) · Testfälle aus Meldungen: 4 von 4 richtig · Übungen Obenabe/Undenufe erstes Ausspielen: 88 von 100, nach dem Schieben 90 von 100</p></div>
+ <p class="small">${RKAT.reduce((a,x)=>a+x.r.length,0)} Regeln · Stand Fassung Spielen Nr. 31 · ${RKAT.reduce((a,x)=>a+x.r.filter(r=>r[4]).length,0)} neu oder geändert (gelb markiert) · Testfälle aus Meldungen: 16 von 16 richtig · Übungen Obenabe/Undenufe erstes Ausspielen: 88 von 100, nach dem Schieben 90 von 100</p></div>
  ${RKAT.map(k=>`<div class="q"><h2>${esc(k.g)}</h2><div class="scr"><table class="rk"><thead><tr><th>Regel</th><th>Wann</th><th>Was</th><th>Herkunft</th></tr></thead><tbody>${k.r.map(([n,w,x,h,m])=>`<tr${m?' class="rkneu"':''}><td><b>${esc(n)}</b>${m?`<br><span class="tag">${m==='N'?'neu':'geändert'}</span>`:''}</td><td>${esc(w)}</td><td>${esc(x)}</td><td class="small">${h.split(',').map(y=>H[y]).join(', ')}</td></tr>`).join('')}</tbody></table></div></div>`).join('')}`}
 /* ---------- Report: Sicherung aller Daten ----------
    Lädt Benutzer, Protokolle, Runden, Feedback, Meldungen, Ranglisten und die Turnier-Einstellung als eine Datei herunter.
@@ -1785,7 +1803,7 @@ async function allesSichern(b){
  $('sim').textContent='Wird geladen, das kann einen Moment dauern …';
  try{
   const[u,l,r,f,m,t,g]=await Promise.all([BE.alle(),BE.logAlle(),BE.spAlle('runden'),BE.spAlle('feedback'),BE.spMeldungen(),BE.spTurnier(),Promise.all(RR.map(y=>BE.spRangliste(y[0])))]);
-  const D={quelle:'Jass-Trainer, Sicherung aller Daten',zeit:new Date().toISOString(),fassung:'26.12.2026 · Trainer Nr. 19 · Spielen Nr. 30 · Regeln Nr. 2',
+  const D={quelle:'Jass-Trainer, Sicherung aller Daten',zeit:new Date().toISOString(),fassung:'27.12.2026 · Trainer Nr. 20 · Spielen Nr. 31 · Regeln Nr. 2',
    benutzer:u,protokoll:l,runden:r,feedback:f,meldungen:m,turnier:t,rangliste:Object.fromEntries(RR.map((y,i)=>[y[0],g[i]]))};
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));
@@ -1820,7 +1838,7 @@ function mlRep(){
  <div class="row" style="gap:6px;flex-wrap:wrap">${[...MLS,['alle','Alle']].map(([k,t])=>`<button class="ghost" data-mlf="${k}" aria-pressed="${mlFilter===k}">${t} (${k==='alle'?L.length:n(k)})</button>`).join('')}</div>
  ${l.length?`<ol class="vl">${l.map(x=>{const N=[spNick(x.uid),...(x.nm||[]).slice(1)];return`<li><time>${dz(x.at)}</time><span><b>${esc(spNick(x.uid))}</b> <span class="small">Fassung ${esc(x.fassung||'?')}, ${esc(trN(x.tr))}, ${esc(ansage(x.f,x.by,N))}, Spiel ${+x.nr||'?'}</span><br>${mlZugText(x,N)}<br><span style="white-space:pre-wrap">${esc(x.t)}</span><br>
   <label class="small" for="mls_${esc(x.id)}">Stand </label><select class="fld" id="mls_${esc(x.id)}" data-mls="${esc(x.id)}" style="max-width:200px;display:inline-block">${MLS.map(([k,t])=>`<option value="${k}" ${(x.st||'offen')===k?'selected':''}>${t}</option>`).join('')}</select>
-  <details><summary>Spiel ansehen</summary>${jTafel('Gespielt bis zur Meldung',x.h,x.m,x.f,x.tr,N,null)}</details></span></li>`}).join('')}</ol>`:'<p>Keine Meldungen in dieser Auswahl.</p>'}
+  <details><summary>Spiel ansehen</summary>${jTafel('Gespielt bis zur Meldung',x.h,x.m,x.f,x.tr,N,null,x.by)}</details></span></li>`}).join('')}</ol>`:'<p>Keine Meldungen in dieser Auswahl.</p>'}
  <div class="row" style="gap:8px;margin-top:12px"><button class="btn" id="mlExp">An Claude exportieren (${n('ok')} stimmen)</button><button class="ghost" id="mlErl">Alle mit «Stimmt» auf «Erledigt»</button><button class="ghost" id="mlExpAlle">Alle exportieren</button></div><p class="small" id="mlm" role="status" style="min-height:22px"></p></div>`;
 }
 /* Datei für Claude: pro Meldung Hände nach Platz, Züge in der Reihenfolge, Stiche und der Text des Spielers */
@@ -1896,6 +1914,168 @@ document.addEventListener('change',async e=>{
   alert('Speichern hat nicht geklappt.');
  }
 });
+/* ---------- Nachspielen und Schlüsse ----------
+   Dieser Block steht gleich in index.html und spielen.html.
+   g = {h: verteilte Karten, m: gespielte Karten (je zwei Zeichen pro Karte), f: Vorhand, t: Trumpf, by: M oder P, N: Namen, k: Titel}
+   nsStiche zerlegt das Spiel in Stiche, nsSchluss liest aus den Karten die Schlüsse, nsZeig spielt Karte für Karte ab */
+const nsEsc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nsOU=t=>t==='O'||t==='U';
+const nsRang=(c,t)=>c[0]===t?'678TOKA9U'.indexOf(c[1]):t==='U'?8-'6789TUOKA'.indexOf(c[1]):'6789TUOKA'.indexOf(c[1]);
+const nsSchlaegt=(a,b,t)=>a[0]===b[0]?nsRang(a,t)>nsRang(b,t):!nsOU(t)&&a[0]===t;
+function nsWert(c,t){
+ const r=c[1];
+ if(c[0]===t&&r==='U')return 20;
+ if(c[0]===t&&r==='9')return 14;
+ if(nsOU(t)&&r==='8')return 8;
+ if(t==='U'&&r==='6')return 11;
+ if(t==='U'&&r==='A')return 0;
+ return{T:10,U:2,O:3,K:4,A:11}[r]||0;
+}
+const nsFarbe=s=>nsEsc(s==='E'&&deck==='fr'?'Ecken':NM[deck][s]);
+const nsWort=c=>nsFarbe(c[0])+' '+nsEsc({A:'Ass',K:'König',O:deck==='de'?'Ober':'Dame',U:deck==='de'?'Under':'Bauer',T:deck==='de'?'Banner':'10'}[c[1]]||c[1]);
+/* Trumpfkarten haben eigene Namen */
+const nsTrumpf=c=>c[1]==='U'?(deck==='de'?'Trumpf-Under':'Bauer'):c[1]==='9'?'Nell':c[1]==='T'?(deck==='de'?'Trumpf-Banner':'Trumpf-10'):'Trumpf-'+({A:'Ass',K:'König',O:deck==='de'?'Ober':'Dame'}[c[1]]||c[1]);
+function nsStiche(g){
+ const M=g.m.match(/../g)||[],S=[];
+ let v=g.f;
+ for(let i=0;i<M.length;i+=4){
+  const z=M.slice(i,i+4).map((c,k)=>({p:(v+k)%4,c,i:i+k}));
+  const b=z.reduce((a,x)=>nsSchlaegt(x.c,a.c,g.t)?x:a),voll=z.length===4;
+  const pt=z.reduce((a,x)=>a+nsWert(x.c,g.t),0)+(voll&&i===32?5:0);
+  S.push({v,z,w:voll?b.p:null,pt});
+  v=b.p;
+ }
+ return S;
+}
+/* Liste der Schlüsse: {i: Zug, p: Spieler, x: Text, ok: stimmt es mit den echten Karten?}
+   Gleiche Lagen wie im Rechner (hinweise). Jeder Schluss stützt sich nur auf Karten, die schon auf dem Tisch lagen */
+function nsSchluss(g){
+ const t=g.t,ou=nsOU(t),H=g.h.match(/../g)||[],S=nsStiche(g),L=[],weg=new Set,leer=[0,1,2,3].map(()=>new Set),trWeg=new Set,farbWeg={};
+ const top=t==='U'?'6':'A',zweit=t==='U'?'7':'K',ans=g.by==='P'?(g.f+2)%4:g.f,paar={S:'K',K:'S',H:'E',E:'H'};
+ const rest=p=>H.slice(p*9,p*9+9).filter(c=>!weg.has(c));
+ S.forEach(T=>T.z.forEach((m,k)=>{
+  const{p,c,i}=m,s=c[0],a=T.z[0].c[0],vor=T.z.slice(0,k),n=nsEsc(g.N[p]);
+  weg.add(c);
+  const R=rest(p),merk=(x,ok)=>L.push({i,p,x:`<b>${n}:</b> ${x}`,ok});
+  const trumpfLeer=(x,mitBauer)=>{
+   /* Jeder Schluss «kein Trumpf mehr» nur einmal pro Spieler */
+   if(trWeg.has(p)||leer[p].has(t))return;
+   trWeg.add(p);
+   merk(x,!R.some(y=>y[0]===t&&(!mitBauer||y[1]!=='U')));
+  };
+  /* Nach der letzten Karte gibt es nichts mehr zu schliessen */
+  if(!R.length)return;
+  /* Ist der Bauer schon gefallen, erwähnt man ihn nicht mehr */
+  const bauerNoch=weg.has(t+'U')?'':', höchstens noch der Bauer';
+  if(!k){
+   if(!ou&&i>0&&s===t&&!'U9'.includes(c[1])&&weg.has(t+'U')&&!weg.has(t+'9'))merk('hat das Nell nicht, spielt nach dem Bauer einen kleineren Trumpf.',!R.includes(t+'9'));
+   return;
+  }
+  const w=vor.reduce((b,x)=>nsSchlaegt(x.c,b.c,t)?x:b),eigen=w.p%2===p%2,sticht=nsSchlaegt(c,w.c,t),letzter=k===3,summe=vor.reduce((z,x)=>z+nsWert(x.c,t),0);
+  if(s===a){
+   if(!ou&&s===t){
+    if(c[1]==='9'&&w.c===t+'U'&&!eigen)trumpfLeer('kein Trumpf mehr, hat das Nell auf den Bauer gegeben.',false);
+    else if('TA'.includes(c[1])&&!eigen&&!sticht&&w.c!==t+'U')trumpfLeer(`wohl kein Trumpf mehr${bauerNoch}. Hat ${nsTrumpf(c)} in den Stich der Gegner gegeben.`,true);
+    if(k&&w===T.z[0]&&'U9A'.includes(w.c[1])&&w.p===ans&&p===(ans+2)%4&&c[1]!=='T'&&!weg.has(t+'T')){
+     /* Sicher ist der Schluss nur, wenn der Partner wusste, dass der Stich nicht mehr verloren geht */
+     const hoch=['U','9'].filter(r=>nsRang(t+r,t)>nsRang(w.c,t)&&!weg.has(t+r));
+     merk(`hat ${hoch.length?'wohl':''} die ${nsTrumpf(t+'T')} nicht, hat ${nsTrumpf(c)} auf ${nsTrumpf(w.c)} gegeben.`.replace('  ',' '),!R.includes(t+'T'));
+    }
+   }else if(!ou&&!eigen&&!sticht&&k>1&&nsWert(c,t)>=10)merk(`hat in ${nsFarbe(s)} wohl nichts Kleineres mehr, hat dem Gegner ${nsWort(c)} gegeben.`,!R.some(y=>y[0]===s&&nsWert(y,t)<=nsWert(c,t)-3));
+   return;
+  }
+  /* Gestochen: daraus schliesst man nichts, er könnte die Farbe noch haben */
+  if(!ou&&s===t)return;
+  if(!leer[p].has(a)){
+   leer[p].add(a);
+   if(!trWeg.has(p)||a!==t)merk(a===t?`kein Trumpf mehr${bauerNoch}. Hat nicht angegeben.`:`kein ${nsFarbe(a)} mehr.`,!R.some(y=>y[0]===a&&(a!==t||y[1]!=='U')));
+  }
+  if(!ou&&a!==t&&!eigen){
+   if(vor[0].c[1]==='A'&&vor[0].p%2!==p%2)trumpfLeer(`wohl kein Trumpf mehr, hat ${nsWort(vor[0].c)} nicht gestochen.${letzter?'':' Nicht als Letzter, darum weniger sicher.'}`,true);
+   else if(letzter&&summe>=10)trumpfLeer(`wohl kein Trumpf mehr, hat ${summe} Punkte nicht gestochen.`,true);
+  }
+  const z=farbWeg[p+s]=(farbWeg[p+s]||0)+1,erst=!Object.keys(farbWeg).some(q=>q[0]===String(p)&&q!==p+s)&&z===1;
+  if(ou&&eigen&&c[1]===top){
+   merk(`hat auch ${nsWort(s+zweit)}, hat ${nsWort(c)} in den Stich des Partners geworfen.`,R.includes(s+zweit)||weg.has(s+zweit));
+   return;
+  }
+  if(!ou&&c[1]==='K')merk(`hatte ${nsWort(c)} vielleicht blank, hat ihn weggeworfen.`,!R.some(y=>y[0]===s));
+  if(erst){
+   const W=paar[s]===t||paar[s]===a?[...'SHKE'].filter(q=>q!==t&&q!==s&&q!==a):[paar[s]];
+   merk(`will ${nsFarbe(s)} nicht, zeigt ${W.map(nsFarbe).join(' oder ')} an.`,true);/* Ein Zeichen ist ein Wunsch, kein Schluss. Darum kein Vermerk, ob es stimmt */
+  }else if(z===2&&!weg.has(s+top))merk(`hat ${nsWort(s+top)} wohl nicht, wirft zum zweiten Mal ${nsFarbe(s)} weg.`,!R.includes(s+top));
+ }));
+ return L;
+}
+const nsListe=l=>`<ul class="nsl">${l.map(x=>`<li>${x.x}${x.ok?'':' <span class="nsx">Stimmte hier nicht.</span>'}</li>`).join('')}</ul>`;
+/* Alle Schlüsse eines Spiels, nach Stich geordnet */
+function nsAlle(g){
+ const L=nsSchluss(g),o=[];
+ for(let j=0;j<9;j++){
+  const l=L.filter(x=>x.i>>2===j);
+  if(l.length)o.push(`<p class="nsk"><b>Stich ${j+1}</b></p>${nsListe(l)}`);
+ }
+ return o.join('')||'<p class="small">In diesem Spiel verraten die Karten nichts Besonderes.</p>';
+}
+const nsKnopf=g=>`<button type="button" class="btn ghost" data-ns="${nsEsc(JSON.stringify(g))}">Nachspielen</button>`;
+/* Fenster: n = wie viele Karten schon auf dem Tisch liegen */
+let nsG=null,nsN=0;
+function nsZeig(){
+ const g=nsG,S=nsStiche(g),A=S.reduce((a,x)=>a+x.z.length,0),j=Math.max(0,Math.ceil(nsN/4)-1),T=S[j],da=T.z.filter(x=>x.i<nsN),voll=da.length===4;
+ const gesp=new Set((g.m.match(/../g)||[]).slice(0,nsN)),H=g.h.match(/../g)||[],pt=[0,0],hinten=(T.v+3)%4;
+ S.forEach((x,q)=>{if(x.w!==null&&(q<j||q===j&&voll))pt[x.w%2]+=x.pt});
+ const b=da.length?da.reduce((a,x)=>nsSchlaegt(x.c,a.c,g.t)?x:a):null,feld=['d','c','b','a'];
+ const platz=p=>{
+  const m=da.find(x=>x.p===p),R=H.slice(p*9,p*9+9).filter(c=>!gesp.has(c)).sort((x,y)=>'SHKE'.indexOf(x[0])-'SHKE'.indexOf(y[0])||'6789TUOKA'.indexOf(y[1])-'6789TUOKA'.indexOf(x[1]));
+  const rolle=[p===T.v?'spielt aus':'',p===hinten?'Hinterhand':'',voll&&T.w===p?'macht den Stich':''].filter(Boolean).join(', ');
+  const hand=[...'SHKE'].map(s=>{const l=R.filter(c=>c[0]===s);return l.length?`<span>${sym(s)} ${l.map(c=>RN[deck]['6789TUOKA'.indexOf(c[1])]).join(' ')}</span>`:''}).join('');
+  return`<div class="nsp nspl-${feld[p]}"><b>${nsEsc(g.N[p])}</b><small>${rolle||'&nbsp;'}</small><div class="nsc${b&&b.p===p?' vorn':''}${m?'':' leer'}"${m?` role="img" aria-label="${nsWort(m.c)}"`:''}>${m?cardFace(m.c):''}</div><div class="nsh">${hand}</div></div>`;
+ };
+ const L=nsSchluss(g).filter(x=>x.i>>2===j&&x.i<nsN);
+ $('nsI').innerHTML=`<div class="nskopf"><h2>${nsEsc(g.k||'Nachspielen')}</h2><button type="button" class="btn ghost" data-nsb="zu">Schliessen</button></div>
+ <p class="nsinfo">${nsOU(g.t)?(g.t==='O'?'Obenabe':'Undenufe'):'Trumpf '+nsFarbe(g.t)}, ${nsEsc(g.N[g.by==='P'?(g.f+2)%4:g.f])} hat ${g.by==='P'?'nach dem Schieben ':''}angesagt · <b>Stich ${j+1} von 9</b> · ${nsEsc(g.N[0])} und ${nsEsc(g.N[2])} ${pt[0]}, Gegner ${pt[1]}</p>
+ <div class="nst">${[2,3,1,0].map(platz).join('')}</div>
+ <p class="nstxt" role="status">${nsN?voll?`Stich für <b>${nsEsc(g.N[T.w])}</b>, ${T.pt} Punkte.`:`${nsEsc(g.N[da[da.length-1].p])} spielt ${nsWort(da[da.length-1].c)}.`:`${nsEsc(g.N[T.v])} spielt aus, ${nsEsc(g.N[hinten])} ist Hinterhand.`}</p>
+ <div class="nsb"><button type="button" class="btn ghost" data-nsb="-1" ${nsN?'':'disabled'}>Zurück</button><button type="button" class="btn go" data-nsb="1" ${nsN<A?'':'disabled'}>Weiter</button></div>
+ <div class="nss">${L.length?`<p class="nsk"><b>Das verraten die Karten</b></p>${nsListe(L)}`:''}</div>`;
+}
+function nsSchritt(x){
+ const A=(nsG.m.match(/../g)||[]).length;
+ nsN=Math.max(0,Math.min(A,nsN+x));
+ nsZeig();
+ /* Den Knopf nach dem Neuzeichnen wieder anwählen, damit die Tastatur weitergeht */
+ const k=$('nsI').querySelector(`[data-nsb="${x}"]:not(:disabled)`)||$('nsI').querySelector('[data-nsb]:not(:disabled):not([data-nsb=zu])');
+ if(k)k.focus({preventScroll:true});
+}
+function nsAuf(g){
+ if(!$('nsD')){
+  const D=document.createElement('dialog');
+  D.id='nsD';
+  D.setAttribute('aria-label','Spiel nachspielen');
+  D.innerHTML='<div id="nsI"></div>';
+  document.body.append(D);
+  D.addEventListener('click',e=>{
+   const b=e.target.closest('[data-nsb]');
+   if(!b)return;
+   if(b.dataset.nsb==='zu')D.close();
+   else nsSchritt(+b.dataset.nsb);
+  });
+  D.addEventListener('keydown',e=>{
+   if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+   e.preventDefault();
+   nsSchritt(e.key==='ArrowRight'?1:-1);
+  });
+ }
+ nsG=g;
+ nsN=0;
+ nsZeig();
+ $('nsD').showModal();
+ $('nsI').querySelector('[data-nsb="1"]').focus({preventScroll:true});
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-ns]');
+ if(b)nsAuf(JSON.parse(b.dataset.ns));
+});
 let VON=[];
 /* Ein Spiel Stich für Stich nachzeichnen: h = verteilte Karten, m = gespielte Karten der Reihe nach, f = Vorhand, t = Trumpf */
 const JR='6789TUOKA',JT='678TOKA9U';
@@ -1903,9 +2083,9 @@ const jStark=(c,t,L)=>t!=='O'&&t!=='U'&&c[0]===t?100+JT.indexOf(c[1]):c[0]!==L?-
 function jStiche(h,m,f,t){const H=h.match(/../g),wer=c=>Math.floor(H.indexOf(c)/9),M=m.match(/../g),S=[];let v=f;
  for(let i=0;i<9;i++){const k=M.slice(i*4,i*4+4),z=[null,null,null,null];if(!k.length)break;k.forEach(c=>z[wer(c)]=c);let b=k[0];for(const c of k)if(jStark(c,t,k[0][0])>jStark(b,t,k[0][0]))b=c;S.push({z,w:wer(b),v});v=wer(b)}return S}
 const jKarte=c=>`<span class="jk" style="color:${isRed(c[0])?'light-dark(#c0392b,#ff9a90)':'inherit'}">${sym(c[0])} ${RN[deck][RK.indexOf(c[1])]}</span>`;
-function jTafel(titel,h,m,f,t,N,anders){const S=jStiche(h,m,f,t);let erst=true;return`<p style="margin:10px 0 4px"><b>${titel}</b></p><div class="scr"><table><thead><tr><th>Stich</th>${N.map(n=>`<th>${esc(n)}</th>`).join('')}</tr></thead><tbody>${S.map((s,i)=>`<tr><td>${i+1}</td>${s.z.map((c,p)=>{if(!c)return'<td></td>';const g=anders&&erst&&m.slice((i*4+((p-s.v+4)%4))*2,(i*4+((p-s.v+4)%4))*2+2)!==anders.slice((i*4+((p-s.v+4)%4))*2,(i*4+((p-s.v+4)%4))*2+2);if(g)erst=false;return`<td style="${p===s.w?'background:light-dark(#dcefe3,#24412f);font-weight:700;':''}${g?'outline:3px solid var(--gold);outline-offset:-3px;':''}">${p===s.v?'<span class="small">→</span> ':''}${jKarte(c)}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`}
-function jAnsehen(x,g,nick){const N=[nick,...(g.nm||['Gegner','Partner','Gegner'])],pc=g.cm?jTafel(`Computer mit den gleichen Karten: ${trN(g.ct)}${g.cb==='P'?', geschoben':''}, ${g.c} Punkte`,g.h,g.cm,g.f,g.ct,N,g.m):'';
- return`<td colspan="6" style="padding:4px 0 14px"><p class="small" style="margin:6px 0">Grün = Stich gewonnen. → = hat ausgespielt. Gelb = erste Karte, die anders ist als beim Computer.</p>${jTafel(`${esc(nick)}: ${trN(g.t)}${g.by==='P'?', geschoben':''}, ${g.w} Punkte`,g.h,g.m,g.f,g.t,N,g.cm&&g.ct===g.t&&g.cb===g.by?g.cm:null)}${pc}</td>`}
+function jTafel(titel,h,m,f,t,N,anders,by){const G={h,m,f,t,by,N,k:titel.replace(/&[^;]*;/g,'')},S=jStiche(h,m,f,t);let erst=true;return`<p style="margin:10px 0 4px"><b>${titel}</b></p><div class="scr"><table><thead><tr><th>Stich</th>${N.map(n=>`<th>${esc(n)}</th>`).join('')}</tr></thead><tbody>${S.map((s,i)=>`<tr><td>${i+1}</td>${s.z.map((c,p)=>{if(!c)return'<td></td>';const g=anders&&erst&&m.slice((i*4+((p-s.v+4)%4))*2,(i*4+((p-s.v+4)%4))*2+2)!==anders.slice((i*4+((p-s.v+4)%4))*2,(i*4+((p-s.v+4)%4))*2+2);if(g)erst=false;return`<td style="${p===s.w?'background:light-dark(#dcefe3,#24412f);font-weight:700;':''}${g?'outline:3px solid var(--gold);outline-offset:-3px;':''}">${p===s.v?'<span class="small">→</span> ':''}${jKarte(c)}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>${m&&m.length>1?`<div style="margin:8px 0">${nsKnopf(G)}</div><details><summary>Das verraten die Karten</summary>${nsAlle(G)}</details>`:''}`}
+function jAnsehen(x,g,nick){const N=[nick,...(g.nm||['Gegner','Partner','Gegner'])],pc=g.cm?jTafel(`Computer mit den gleichen Karten: ${trN(g.ct)}${g.cb==='P'?', geschoben':''}, ${g.c} Punkte`,g.h,g.cm,g.f,g.ct,N,g.m,g.cb):'';
+ return`<td colspan="6" style="padding:4px 0 14px"><p class="small" style="margin:6px 0">Grün = Stich gewonnen. → = hat ausgespielt. Gelb = erste Karte, die anders ist als beim Computer.</p>${jTafel(`${esc(nick)}: ${trN(g.t)}${g.by==='P'?', geschoben':''}, ${g.w} Punkte`,g.h,g.m,g.f,g.t,N,g.cm&&g.ct===g.t&&g.cb===g.by?g.cm:null,g.by)}${pc}</td>`}
 /* by: M = die Vorhand sagt selbst an, P = sie schiebt und ihr Partner sagt an. f = Platz der Vorhand, 0 ist der Spieler */
 const trN=t=>{const n=esc(tName(t));return n==='Ecke'?'Ecken':n},ansage=(f,by,N)=>by==='P'?`Geschoben, ${N[(f+2)%4]}`:`Vorhand ${N[f]}`;
 async function spielVon(id){const B=$('rVon');let l;try{l=VON=(await BE.spVon(id)).sort((a,b)=>b.last-a.last)}catch(e){if(B)B.innerHTML=`<h2>Gespielte Runden</h2><p class="mld">${esc(ftext(e))}</p>`;return}if(!$('rVon')||rId!==id)return;
