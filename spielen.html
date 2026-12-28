@@ -45,7 +45,7 @@ svg.fz{background-size:contain;background-position:center;background-repeat:no-r
 .hand{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
 .k{width:clamp(58px,9.4%,84px);padding:0;border:0;background:none;border-radius:8px}.k .pc{width:100%}.k:not(:disabled):hover .pc{transform:translateY(-5px)}.k .pc{transition:transform .12s}.k:disabled{cursor:default}.k.no .pc{filter:brightness(.55)}.k.ok .pc{box-shadow:0 0 0 3px var(--gold),0 2px 5px rgba(0,0,0,.3)}.k.tip .pc{box-shadow:0 0 0 6px #fff,0 0 0 9px var(--gold)}
 .act{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px;min-height:46px}.act .btn{color:#1d1a14;background:#fffdf7}.act .go{background:var(--gold)}
-.bids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px auto;max-width:560px}.bids .btn{display:flex;gap:8px;align-items:center;justify-content:center;color:#1d1a14;background:#fffdf7;min-height:52px;padding:6px 10px}.bids svg{width:22px;height:22px;flex:none}.bids [data-b=P]{grid-column:1/-1}
+.bids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px auto;max-width:560px}.bids .btn{display:flex;gap:8px;align-items:center;justify-content:center;color:#1d1a14;background:#fffdf7;min-height:52px;padding:6px 10px}.bids svg{width:22px;height:22px;flex:none}.bids [data-b=P]{grid-column:1/-1;margin-bottom:6px;border:2px solid var(--gold);font-weight:700}
 @media(max-width:480px){.bids{grid-template-columns:repeat(2,minmax(0,1fr))}.k{width:calc((100% - 24px)/5)}.seat{font-size:15px;padding:4px 2px}}
 </style>
 <style>
@@ -56,7 +56,6 @@ svg.fz{background-size:contain;background-position:center;background-repeat:no-r
 .nsc{width:58px;aspect-ratio:9/14;margin:4px auto;border-radius:7px;overflow:hidden;background:#fdfcf8;box-shadow:0 2px 5px rgba(0,0,0,.35)}.nsc.leer{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}.nsc.vorn{box-shadow:0 0 0 4px var(--gold)}.nsc>svg{display:block;width:100%;height:100%}
 .nsh{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 9px;font-size:14px;min-height:20px}.nsh svg{width:14px;height:14px;vertical-align:-2px;background-color:#fdfcf8!important}
 .nstxt{text-align:center;margin:10px 0;min-height:26px}.nsb{display:flex;gap:10px}.nsb button{flex:1;min-height:50px}.nss{min-height:60px;margin-top:10px}.nsk{margin:8px 0 2px!important}.nsl{margin:0 0 6px;padding-left:20px;font-size:15px}.nsl li{margin:3px 0}.nsx{color:var(--bad);font-weight:600}
-@media(max-width:900px){.bids [data-b=P]{order:-1;margin-bottom:6px;border:2px solid var(--gold);font-weight:700}}
 </style>
 <div id="warte" class="box" role="status">Dein Konto wird geladen …</div><main class="main" id="haupt" hidden>
 <section class="felt" aria-label="Jasstisch"><div class="bar"><span id="info">Karten werden gemischt …</span><span id="pts"></span></div><div class="tab" id="tab"></div><div class="me" id="me" role="status"></div><div class="hand" id="hand"></div><div id="ich" class="ich"></div><div class="act" id="act"></div></section>
@@ -86,7 +85,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;p
 <section class="blatt" aria-label="Punkteblatt"><div class="row" style="justify-content:space-between"><h2>Punkteblatt</h2><span class="small mut" id="bstand"></span></div><div id="brund" class="row" style="gap:6px;margin-top:8px"></div><table id="blatt"></table><p class="small mut" id="save" role="status" style="margin:10px 0 0"></p></section>
 <section class="box" style="grid-column:1"><details id="stbox"><summary>Statistik</summary><div id="stat"></div></details><details id="rgbox" hidden><summary>Rangliste Turnier, gleiche Karten</summary><div id="rang"></div></details></section>
 </main></div>
-<footer class="spo"><section class="inv" aria-labelledby="invT"><h2 id="invT">Freunde einladen</h2><p>Kennst du jemanden, der gerne jasst? Schick den Link weiter.</p><div class="invb"><a href="https://wa.me/?text=Hoi%21%20Mit%20dem%20Jass-Trainer%20kannst%20du%20den%20Schieber%20%C3%BCben%20und%20gegen%20den%20Computer%20spielen.%20Gratis%2C%20direkt%20im%20Browser%20und%20mit%20Original-Jasskarten.%20Probier%20es%20aus%3A%20https%3A//mykey8960.github.io/jass-trainer/" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:?subject=Jass-Trainer%3A%20%C3%9Cbe%20den%20Schieber%20gratis&amp;body=Hoi%21%20Mit%20dem%20Jass-Trainer%20kannst%20du%20den%20Schieber%20%C3%BCben%20und%20gegen%20den%20Computer%20spielen.%20Gratis%2C%20direkt%20im%20Browser%20und%20mit%20Original-Jasskarten.%20Probier%20es%20aus%3A%0D%0Ahttps%3A//mykey8960.github.io/jass-trainer/">E-Mail</a><button type="button" id="invK">Link kopieren</button><button type="button" id="invS" hidden>Teilen …</button></div><p id="invM" role="status"></p></section><a href="https://vitafresh.ch/" target="_blank" rel="noopener sponsored"><img src="https://vitafresh.ch/cdn/shop/files/vitafresh-logo-dunkel.svg" alt="" referrerpolicy="no-referrer" onerror="this.remove()"><span>VitaFresh · Sponsor der Seite</span></a><p class="agm">Kartenbilder <a href="https://agm.ch/de/" target="_blank" rel="noopener">mit freundlicher Genehmigung von AGM AGMüller, Neuhausen am Rheinfall</a></p><p class="cop">© 2026 Max Kilcher. Kopieren nur mit Erlaubnis. · Fassung 28.12.2026 · Trainer Nr. 26 · Spielen Nr. 37 · Regeln Nr. 2</p><details class="imp"><summary>Impressum und Haftung</summary><div><p><b>Betreiber</b><br>Max Kilcher, Chlederenweg 21, 4112 Bättwil, Schweiz<br>E-Mail: <a href="mailto:max.kilcher@gmail.com">max.kilcher@gmail.com</a></p><p><b>Art der Seite</b><br>Private, nicht kommerzielle Seite zum Üben des Schieber-Jass. Sie ist gratis und wird es bleiben. Es wird nicht um Geld gespielt.</p><p><b>Haftung für Inhalte</b><br>Lösungen, Begründungen und die Spielweise des Computers sind nach bestem Wissen erstellt, aber ohne Gewähr. Jassen hat viele Hausregeln, und manche Entscheide kann man auch anders sehen. Eine Garantie, dass man durch das Üben besser jasst, gibt es nicht.</p><p><b>Haftung für Links</b><br>Für Inhalte von verlinkten fremden Seiten, zum Beispiel des Sponsors, sind allein deren Betreiber verantwortlich.</p><p><b>Urheberrecht</b><br>Texte, Übungen und Programm gehören Max Kilcher. Die Kartenbilder gehören <a href="https://agm.ch/de/" target="_blank" rel="noopener">AGM AGMüller, Neuhausen am Rheinfall</a>, und werden mit freundlicher Genehmigung verwendet. Sie dürfen nicht kopiert werden.</p><p><b>Datenschutz</b><br>Was gespeichert wird, steht in den häufigen Fragen auf der Startseite.</p></div></details></footer>
+<footer class="spo"><section class="inv" aria-labelledby="invT"><h2 id="invT">Freunde einladen</h2><p>Kennst du jemanden, der gerne jasst? Schick den Link weiter.</p><div class="invb"><a href="https://wa.me/?text=Hoi%21%20Mit%20dem%20Jass-Trainer%20kannst%20du%20den%20Schieber%20%C3%BCben%20und%20gegen%20den%20Computer%20spielen.%20Gratis%2C%20direkt%20im%20Browser%20und%20mit%20Original-Jasskarten.%20Probier%20es%20aus%3A%20https%3A//mykey8960.github.io/jass-trainer/" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:?subject=Jass-Trainer%3A%20%C3%9Cbe%20den%20Schieber%20gratis&amp;body=Hoi%21%20Mit%20dem%20Jass-Trainer%20kannst%20du%20den%20Schieber%20%C3%BCben%20und%20gegen%20den%20Computer%20spielen.%20Gratis%2C%20direkt%20im%20Browser%20und%20mit%20Original-Jasskarten.%20Probier%20es%20aus%3A%0D%0Ahttps%3A//mykey8960.github.io/jass-trainer/">E-Mail</a><button type="button" id="invK">Link kopieren</button><button type="button" id="invS" hidden>Teilen …</button></div><p id="invM" role="status"></p></section><a href="https://vitafresh.ch/" target="_blank" rel="noopener sponsored"><img src="https://vitafresh.ch/cdn/shop/files/vitafresh-logo-dunkel.svg" alt="" referrerpolicy="no-referrer" onerror="this.remove()"><span>VitaFresh · Sponsor der Seite</span></a><p class="agm">Kartenbilder <a href="https://agm.ch/de/" target="_blank" rel="noopener">mit freundlicher Genehmigung von AGM AGMüller, Neuhausen am Rheinfall</a></p><p class="cop">© 2026 Max Kilcher. Kopieren nur mit Erlaubnis. · Fassung 28.12.2026 · Trainer Nr. 27 · Spielen Nr. 38 · Regeln Nr. 2</p><details class="imp"><summary>Impressum und Haftung</summary><div><p><b>Betreiber</b><br>Max Kilcher, Chlederenweg 21, 4112 Bättwil, Schweiz<br>E-Mail: <a href="mailto:max.kilcher@gmail.com">max.kilcher@gmail.com</a></p><p><b>Art der Seite</b><br>Private, nicht kommerzielle Seite zum Üben des Schieber-Jass. Sie ist gratis und wird es bleiben. Es wird nicht um Geld gespielt.</p><p><b>Haftung für Inhalte</b><br>Lösungen, Begründungen und die Spielweise des Computers sind nach bestem Wissen erstellt, aber ohne Gewähr. Jassen hat viele Hausregeln, und manche Entscheide kann man auch anders sehen. Eine Garantie, dass man durch das Üben besser jasst, gibt es nicht.</p><p><b>Haftung für Links</b><br>Für Inhalte von verlinkten fremden Seiten, zum Beispiel des Sponsors, sind allein deren Betreiber verantwortlich.</p><p><b>Urheberrecht</b><br>Texte, Übungen und Programm gehören Max Kilcher. Die Kartenbilder gehören <a href="https://agm.ch/de/" target="_blank" rel="noopener">AGM AGMüller, Neuhausen am Rheinfall</a>, und werden mit freundlicher Genehmigung verwendet. Sie dürfen nicht kopiert werden.</p><p><b>Datenschutz</b><br>Was gespeichert wird, steht in den häufigen Fragen auf der Startseite.</p></div></details></footer>
 <script>
 /* ---------- Freunde einladen ----------
    «Teilen …» öffnet das Teilen-Fenster des Geräts und erscheint nur, wenn der Browser das kann */
@@ -2036,7 +2035,7 @@ function keepGame(){if(!db||!d.by)return;const D=d,s=st();jobs.set('spiele/'+D.i
 /* ---------- An Max melden ----------
    Der Spieler beschreibt, was hier falsch gespielt wurde. Gespeichert wird die ganze Stellung: Karten, Vorhand, Trumpf, Züge.
    Max sieht die Meldungen im Report, prüft sie und exportiert die richtigen für Claude */
-const MLF='28.12.2026, Spielen Nr. 37';
+const MLF='28.12.2026, Spielen Nr. 38';
 /* Im Training: Für welches Spiel der Spieler die Stiche aufgedeckt hat. Beim nächsten Spiel sind sie wieder verdeckt */
 let stOffen=null;
 /* Freundlicher Hinweis am Ende der Runde, wenn mit Anzeigen gespielt wurde. Tipps sind erlaubt */
@@ -2121,7 +2120,7 @@ function blatt(){const n=P.b.length,R=Math.floor(P.nr/PARTIE),k=schau!==null?Mat
   if((j+1)%VIER===0){h+=tot(`Spiele ${i+2-VIER} bis ${i+1}`,i+1-VIER,i+1);if(j+1>VIER)h+=tot(j+1===PARTIE?(ANZ()===48?`Runde ${k+1}`:`Total ${PARTIE} Spiele`):`Total nach ${j+1} Spielen`,A,i+1,j+1===PARTIE?' end':'')}}
  if(ANZ()===48&&k>0)h+=tot(`${tur()?'Turnier':'Total'} nach ${A+PARTIE} Spielen`,0,A+PARTIE,' end');
  $('blatt').innerHTML=h;$('brund').innerHTML=ANZ()===48?[0,1,2,3].filter(x=>x<=R).map(x=>`<button class="btn" data-r="${x}" aria-pressed="${x===k}">Runde ${x+1}</button>`).join(''):'';
- const[w,g]=summe(0,n),q=c(0,n);$('bstand').textContent=n?`Nach ${n} ${n===1?'Spiel':'Spielen'}: ${g} zu ${w}${q===null?'':`, ± ${pm(q)}`}`:`${ANZ()} Spiele zu ${SP} Punkten`;if($('stbox').open)statistik()}
+ const[w,g]=summe(0,n),q=c(0,n);$('bstand').textContent=n?`Nach ${P.b.filter(Boolean).length} ${P.b.filter(Boolean).length===1?'Spiel':'Spielen'}: ${g} zu ${w}${q===null?'':`, ± ${pm(q)}`}`:`${ANZ()} Spiele zu ${SP} Punkten`;if($('stbox').open)statistik()}
 /* Rangliste, nur auf der Webseite */
 /* Messlatte: der Computer hat die 48 Spiele selbst gespielt, Stand Dezember 2026 */
 const BOT=()=>RID.map(t=>({tid:t,nick:'Computer',w:RUNDEN[t].c,c:RUNDEN[t].c,v:1,at:1798066800000,bot:1}));
@@ -2146,7 +2145,7 @@ const fest=i=>P.vr?(VRS[P.vr]||[])[i]:P.tk==='gleich'?T48[P.ord[i]]:null;
 const gerechnet=i=>{const F=fest(i);return F&&F.cmv?F:null};
 const ref=(i=nrA())=>gerechnet(i)||(P.ref||{})[i]||null;
 /* Satz für «alle vier Plätze»: fertig, wenn alle 48 Spiele einmal gespielt sind. Der nächste kommt, wenn der vorherige fertig ist */
-const satzFertig=v=>new Set(store.get('stat',[]).filter(x=>x.a==='v'&&x.tid===v).map(x=>x.i)).size>=48;
+const satzFertig=v=>new Set(store.get('stat',[]).filter(x=>x.a==='v'&&x.tid===v&&!x.weg).map(x=>x.i)).size>=48;
 const aktSatz=()=>VSID.find(v=>!satzFertig(v))||null;
 const sicht=()=>offen&&!still();
 const mensch=p=>p===0||!!P.vr&&(P.wer===4||P.wer===2&&p===2);
@@ -2170,12 +2169,12 @@ function glStand(t=TID){if(!WEB)return'frei';const L=store.get('stat',[]).filter
  if(Object.values(n).some(z=>z>=48))return'fertig';const T=art()==='t'?P:(store.get('runde-t',null)||{}).P;if(T&&T.tk==='gleich'&&(T.tid||'T1')===t&&T.b.length<48)return'laeuft';return L.length?'angefangen':'frei'}
 /* Nur Max sieht die 48 Spiele mit allen vier Plätzen */
 const maxk=()=>!WEB||!!WEB.max;
-function vrWahl(){if(!(tur()&&P.tk==='gleich'&&RUNDEN[P.tid]&&P.b.length<48))setRunde(aktRunde());const b=$('vrbox'),gs=glStand(),R=k=>{const x=store.get('runde-'+k,null);return k!==art()&&x&&x.P&&x.P.b.length<(k==='n'?PARTIE:48)&&(k!=='v'||!!VRS[x.P.vr])?x.P.b.length:null},w=(k,n)=>{const z=R(k);return !z?'':`<button class="btn" data-w="w${k}">${n} weiterspielen<span>${z} Spiele sind gespielt</span></button>`};b.hidden=false;
+function vrWahl(){if(!(tur()&&P.tk==='gleich'&&RUNDEN[P.tid]&&P.b.length<48))setRunde(aktRunde());const b=$('vrbox'),gs=glStand(),R=k=>{const x=store.get('runde-'+k,null);return k!==art()&&x&&x.P&&(x.P.b.length<(k==='n'?PARTIE:48)||x.P.wh!=null)&&(k!=='v'||!!VRS[x.P.vr])?x.P.b.filter(Boolean).length:null},w=(k,n)=>{const z=R(k);return !z?'':`<button class="btn" data-w="w${k}">${n} weiterspielen<span>${z} Spiele sind gespielt</span></button>`};b.hidden=false;
  b.innerHTML=`<h2>Was möchtest du spielen?</h2>${WEB?'':'<p><label for="nick" class="small">Dein Name auf dem Punkteblatt</label><br><input id="nick" class="nick" maxlength="14" autocomplete="off"></p>'}<div class="vrw">${w('n','Training')}${w('t','Turnier')}${maxk()?w('v','Alle vier Plätze'):''}
  <button class="btn" data-w="n">Training, 12 Spiele<span>Zufällige Karten, mit Tipp und Bewertung nach jeder Karte</span></button>
  ${WEB&&WEB.tk==='zufall'?'':gs==='frei'?`<button class="btn" data-w="tg">Turnier, gleiche Karten für alle · ${rName(TID)}<span>48 Spiele. Alle spielen die gleichen Blätter, jeder in anderer Reihenfolge${WEB?'. Jede Runde kannst du nur einmal spielen, danach kommt die nächste. Dein Nickname und deine Punkte kommen in die Rangliste':''}</span></button>`:`<button class="btn" disabled>Turnier, gleiche Karten für alle · ${rName(TID)}<span>${gs==='fertig'?'Alle Runden gespielt. Deine Resultate stehen in der Rangliste. Neue Runden folgen.':gs==='laeuft'?(art()==='t'?'Läuft gerade. Schliess dieses Fenster und spiel weiter.':'Läuft. Oben bei «Turnier weiterspielen» geht es weiter, wo du aufgehört hast.'):'Schon angefangen. Es geht dort weiter, wo du aufgehört hast, sobald deine Runde geladen ist.'}</span></button>`}
  ${WEB&&WEB.tk==='gleich'?'':gs==='laeuft'?'<button class="btn" disabled>Turnier, zufällige Karten<span>Spiel zuerst das Turnier mit gleichen Karten fertig.</span></button>':'<button class="btn" data-w="tz">Turnier, zufällige Karten<span>48 Spiele wie an einem echten Turnier</span></button>'}
- ${!maxk()?'':(vier()&&P.b.length<48?'<button class="btn" disabled>48 Spiele, alle vier Plätze<span>Läuft gerade. Schliess dieses Fenster und spiel weiter.</span></button>':R('v')?'':!aktSatz()?'<button class="btn" disabled>48 Spiele, alle vier Plätze<span>Alle drei Sätze sind gespielt. Exportiere sie unten für Claude.</span></button>':'<button class="btn" data-w="v4">48 Spiele, alle vier Plätze · Satz '+vNr(aktSatz())+' von '+VSID.length+'<span>Nur für dich, Max: Du spielst alle vier Spieler und siehst immer nur die Karten dessen, der dran ist</span></button>')+VSID.map(v=>[v,new Set(store.get('stat',[]).filter(x=>x.a==='v'&&x.tid===v).map(x=>x.i)).size]).filter(x=>x[1]).map(([v,n])=>`<button class="btn" data-w="ex" data-v="${v}">Satz ${vNr(v)}: für Claude exportieren<span>${n} von 48 Spielen, als Datei herunterladen</span></button>`).join('')}
+ ${!maxk()?'':(vier()&&(P.b.length<48||P.wh!=null)?'<button class="btn" disabled>48 Spiele, alle vier Plätze<span>Läuft gerade. Schliess dieses Fenster und spiel weiter.</span></button>':R('v')?'':!aktSatz()?'<button class="btn" disabled>48 Spiele, alle vier Plätze<span>Alle drei Sätze sind gespielt. Exportiere sie unten für Claude.</span></button>':'<button class="btn" data-w="v4">48 Spiele, alle vier Plätze · Satz '+vNr(aktSatz())+' von '+VSID.length+'<span>Nur für dich, Max: Du spielst alle vier Spieler und siehst immer nur die Karten dessen, der dran ist</span></button>')+VSID.map(v=>[v,new Set(store.get('stat',[]).filter(x=>x.a==='v'&&x.tid===v&&!x.weg).map(x=>x.i)).size]).filter(x=>x[1]).map(([v,n])=>`<button class="btn" data-w="ex" data-v="${v}">Satz ${vNr(v)}: für Claude exportieren<span>${n} von 48 Spielen, als Datei herunterladen</span></button>`).join('')}
  </div>
  <p class="small mut">Im Turnier gibt es keine Tipps, kein Zurück und kein Nochmals. Nach jeder Runde mit 12 Spielen kannst du sie anschauen.${WEB?' Du kannst jederzeit aufhören oder dich abmelden und das Turnier später weiterspielen, auch an einem anderen Gerät. Dort geht es mit dem nächsten Spiel weiter.':''}</p><button class="btn" data-w="x">Schliessen</button>`;if($('nick'))$('nick').value=PN[0];b.scrollIntoView({block:'nearest'})}
 /* ---------- Zweiter Rechner: spielt zufällige Spiele nebenbei selbst durch ---------- */
@@ -2188,6 +2187,33 @@ const akten=()=>store.get('akten',{})[P.id]||{};
 function akte(){if(d.ueb||!d.cnt)return;const A=store.get('akten',{}),i=nrA();(A[P.id]||(A[P.id]={}))[i]={d:{...d},mv,log:Object.fromEntries(Object.entries(log).filter(([,l])=>!l.wait))};const k=Object.keys(A);while(k.length>5){const z=k.shift();if(z!==P.id)delete A[z]}store.set('akten',A)}
 const darf=i=>!!P.b[i]&&(!tur()||P.b.length>=(Math.floor(i/PARTIE)+1)*PARTIE);
 function anschauen(i){if(!darf(i)||phase==='err')return;const R=akten()[i];if(!R)return;if(schau===null)merken();else akte();tok++;bidP=null;schau=i;d={...R.d,tal:1,cnt:1};mv=R.mv;log=R.log;fo={};show=null;tip=false;phase='end';draw();$('info').scrollIntoView({block:'center'})}
+/* ---------- Spiel wiederholen (nur «alle vier Plätze») ----------
+   Das alte Resultat wird gelöscht, die gleichen Karten werden neu gespielt, und das neue Resultat zählt.
+   P.wh = Spiel, das gerade wiederholt wird. P.wz = wo es danach weitergeht: {nr} oder ein angefangenes Spiel {nr,d,mv,log}.
+   Der Eintrag in «stat» bleibt bis zum neuen Resultat mit weg=1 liegen, sonst käme das alte Spiel beim Laden aus der Datenbank zurück */
+const naechstes=()=>P.wz?(P.wz.d?P.wz.nr:P.wz.nr+1):P.nr+1;
+const wdhKnopf=()=>vier()&&P.wh==null&&P.b[nrA()]?'<button class="btn" id="wdh">Spiel wiederholen</button>':'';
+function wiederholen(){
+ const i=nrA(),alt=(akten()[i]||{}).log||{};
+ if(!vier()||phase!=='end'||P.wh!=null||!P.b[i])return;
+ const gezaehlt=schau!==null||d.ueb||d.tal;
+ if(schau!==null)zurueck(true);
+ if(!P.wz&&i!==P.nr)P.wz=P.b[P.nr]?{nr:P.nr}:{nr:P.nr,d,mv,log};
+ if(gezaehlt){
+  const l=Object.values(alt).map(x=>x.first).filter(x=>x&&x.g!=='zwang');
+  P.lost-=l.reduce((a,b)=>a+(b.g==='ungenau'||b.g==='fehler'?b.d:0),0);
+  P.n-=l.length;
+  P.good-=l.filter(y=>y.g==='top'||y.g==='gut').length;
+ }
+ P.b[i]=null;
+ P.wh=P.nr=i;
+ bk=null;
+ const L=store.get('stat',[]);
+ for(const x of L)if(x.r===P.id&&x.i===i)x.weg=1;
+ store.set('stat',L);
+ deal();
+ merken();
+}
 function zurueck(nur){if(schau===null)return;akte();schau=null;tok++;const R=store.get('runde',null);if(nur&&R){P=R.P;d=R.d;mv=R.mv;log=R.log;fo={};show=null;phase=d.by?'play':'bid';return}if(!weiter())newGame()}
 /* ---------- Feedback am Schluss von 12 Spielen, freiwillig ---------- */
 let fbK=null,fbS=0;
@@ -2200,11 +2226,11 @@ $('fbbox').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(
 /* ---------- Statistik ---------- */
 /* h = verteilte Karten, m = gespielte Karten, cm/ct/cb = gleiche Karten vom Computer gespielt. So lässt sich ein Spiel später nachrechnen */
 const mitRef=V=>V?{c:V.cpt[0],cm:V.cmv.join(''),ct:V.tr,cb:V.by}:{c:null};
-function statNeu(){const L=store.get('stat',[]),s=st();L.push({r:P.id,i:P.nr,a:art(),k:vier()?'vier':P.tk||null,tid:vier()?P.vr:P.tid||null,at:Date.now(),t:d.tr,by:d.by,f:d.fore,w:s.pt[0],...(P.nr?{}:{ko:JSON.stringify({o:P.ord||null,f:P.fore,N:P.nm})}),nm:PN.slice(1),h:d.hands.flat().join(''),m:mv.join(''),...mitRef(ref())});store.set('stat',L.slice(-2000));if(WEB)WEB.runde(P.id)}
+function statNeu(){const L=store.get('stat',[]).filter(x=>!(x.weg&&x.r===P.id&&x.i===P.nr)),s=st();L.push({r:P.id,i:P.nr,a:art(),k:vier()?'vier':P.tk||null,tid:vier()?P.vr:P.tid||null,at:Date.now(),t:d.tr,by:d.by,f:d.fore,w:s.pt[0],...(P.nr?{}:{ko:JSON.stringify({o:P.ord||null,f:P.fore,N:P.nm})}),nm:PN.slice(1),h:d.hands.flat().join(''),m:mv.join(''),...mitRef(ref())});store.set('stat',L.slice(-2000));if(WEB)WEB.runde(P.id)}
 function statRef(r,i,V){const L=store.get('stat',[]),x=L.find(y=>y.r===r&&y.i===i);if(x){Object.assign(x,mitRef(V));store.set('stat',L);if(WEB)WEB.runde(r)}}
 /* Die 48 Spiele mit allen vier Plätzen als Datei: Karten, Züge von Max und Züge des Computers mit den gleichen Karten */
 function vierExport(b,satz=P.vr){
- const Z=t=>(t||'').match(/../g)||[],L=store.get('stat',[]).filter(x=>x.a==='v'&&x.tid===satz).sort((x,y)=>x.at-y.at),alt=b.textContent;
+ const Z=t=>(t||'').match(/../g)||[],L=store.get('stat',[]).filter(x=>x.a==='v'&&x.tid===satz&&!x.weg).sort((x,y)=>x.at-y.at),alt=b.textContent;
  if(!L.length){
   b.textContent='Noch kein Spiel fertig gespielt';
   setTimeout(()=>{b.textContent=alt},3000);
@@ -2267,7 +2293,7 @@ async function mine(c){const s=st(),wer=s.turn;if(phase!=='play'||!mensch(wer)||
  if(L===log){coach();dots();if(phase==='end')tally()}}
 /* run() und Bewertung laufen nebeneinander: die Anfragen kommen der Reihe nach beim Rechner an */
 const play=c=>{tok++;mine(c);if(phase!=='trick')run()};
-function finish(){phase='end';if(!$('coach').contains(document.activeElement))show=null;const s=st();if(!d.cnt&&!d.ueb){d.cnt=1;P.b[P.nr]={w:s.pt[0],g:s.pt[1],t:d.tr,by:d.by,f:d.fore};statNeu()}draw();tally();merken();akte();blatt()}
+function finish(){phase='end';if(!$('coach').contains(document.activeElement))show=null;const s=st();if(!d.cnt&&!d.ueb){d.cnt=1;if(P.wh===P.nr)delete P.wh;P.b[P.nr]={w:s.pt[0],g:s.pt[1],t:d.tr,by:d.by,f:d.fore};statNeu()}draw();tally();merken();akte();blatt()}
 function tally(){if(d.tal||Object.values(log).some(l=>l.wait))return;d.tal=1;const l=Object.values(log).map(x=>x.first).filter(x=>x&&x.g!=='zwang');const x=l.reduce((a,b)=>a+(b.g==='ungenau'||b.g==='fehler'?b.d:0),0);
  P.lost+=x;P.n+=l.length;P.good+=l.filter(y=>y.g==='top'||y.g==='gut').length;const H=store.get('hist',[]);if(!d.offen&&art()==='n')H.push({t:Date.now(),n:l.length,g:l.filter(y=>y.g==='top'||y.g==='gut').length,v:Math.round(x*10)/10});store.set('hist',H.slice(-200));merken();akte();coach()}
 async function bidMine(t){const L=log,p=bidP,wer=bieter(),h=d.hands[wer],after=d.by0==='P',bi=log[-1]&&after?-2:-1;if(phase!=='bid'||!p||!mensch(wer))return;bidP=null;L[bi]={wait:1,t,p:wer};show=bi;
@@ -2467,11 +2493,11 @@ function draw(){if(phase==='err'){$('info').textContent='';$('me').textContent='
  $('hand').innerHTML=byHand(s.h[sz]).map(c=>`<button class="k${my?ok.includes(c)?' ok':' no':''}${my&&tip===c?' tip':''}" data-c="${c}" ${ok.includes(c)?'':'disabled'} aria-label="${cN(c)}">${pic(c)}</button>`).join('');
  const mb=phase==='bid'&&mensch(bidder);
  delete $('me').dataset.v;$('me').dataset.base=basis;$('me').textContent=(basis&&!end?basis+' ':'')+(mb?(sz?`Jetzt für ${PN[sz]}${d.by0==='P'?' nach dem Schieben':' als Vorhand'}: Was wird Trumpf?`:d.by0==='P'?PN[2]+' hat geschoben. Was machst du Trumpf?':'Du bist Vorhand. Was machst du Trumpf?'):my?(sz?`Jetzt für ${PN[sz]}: `:'Du bist dran. ')+(ok.length===1?'Nur eine Karte ist erlaubt.':'Tippe eine Karte an.'):phase==='said'?(d.by==='M'?(d.fore===0?'Du machst ':PN[d.fore]+' macht '):((d.fore+2)%4===0?'Du machst ':PN[(d.fore+2)%4]+' macht ')+'nach Schieben ')+(isNT(d.tr)?tN(d.tr):tN(d.tr)+' Trumpf')+'.':end?(s.pt[0]>s.pt[1]?`Spiel gewonnen: ${s.pt[0]} zu ${s.pt[1]}.`:`Spiel verloren: ${s.pt[0]} zu ${s.pt[1]}.`):'');
- let a='';if(mb)a=`<div class="bids" style="width:100%">${TRS.map(t=>`<button class="btn" data-b="${t}">${isNT(t)?'':sym(t)}${tN(t)}</button>`).join('')}${d.by0==='P'?'':'<button class="btn" data-b="P">Schieben</button>'}</div>`;
+ let a='';if(mb)a=`<div class="bids" style="width:100%">${/* Schieben steht überall zuerst */d.by0==='P'?'':'<button class="btn" data-b="P">Schieben</button>'}${TRS.map(t=>`<button class="btn" data-b="${t}">${isNT(t)?'':sym(t)}${tN(t)}</button>`).join('')}</div>`;
  else if(phase==='trick')a='<button class="btn go" id="go">Weiter</button>'+((!still()||vier())&&back()>=0?'<button class="btn" id="undo">Karte zurücknehmen</button>':'');
  else if(my)a=(ok.length>1&&!still()?'<button class="btn" id="tip">Tipp</button>':'')+((!still()||vier())&&back()>=0?'<button class="btn" id="undo">Karte zurücknehmen</button>':'');
- else if(end&&schau!==null)a=`<button class="btn go" id="zur">Zurück zum Spielen</button>${darf(schau+1)?'<button class="btn" id="wei">Nächstes anschauen</button>':''}${nsKnopf(nsDaten())}<button class="btn" id="mrk" ${WEB?'hidden':''}>${d.mrk?'Für den Jass-Trainer gemerkt ✓':'Für den Jass-Trainer merken'}</button>`;
- else if(end)a=(P.nr+1<ANZ()?`<button class="btn go" id="nx">${ANZ()===48&&(P.nr+1)%PARTIE===0?`Runde ${(P.nr+1)/PARTIE+1} beginnen`:'Nächstes Spiel'}</button>`:tur()?(()=>{const W=P.b.reduce((x,y)=>x+y.w,0);return`<p style="width:100%;text-align:center;font-weight:700;margin:0 0 6px">Turnier fertig: ${W} zu ${P.b.reduce((x,y)=>x+y.g,0)} Punkte.${P.tk==='gleich'&&WEB?' Dein Resultat steht in der Rangliste.':''}</p>${WEB&&P.tk==='gleich'?'<button class="btn go" id="zrang">Rangliste ansehen</button>':''}<button class="btn${WEB&&P.tk==='gleich'?'':' go'}" id="zblatt">Spiele anschauen</button><button class="btn" id="nx">Etwas anderes spielen</button>`})():'<button class="btn go" id="nx">Neue Runde</button>')+(tur()?'':(vier()?'<button class="btn" id="vexp">Für Claude exportieren</button>':'')+(P.vr&&P.wer>1?'':'<button class="btn" id="part">Partner korrigieren</button>')+`${nsKnopf(nsDaten())}<button class="btn" id="again">Gleiche Karten nochmals</button>${d.ueb?'':`<button class="btn" id="mrk" ${WEB?'hidden':''}>${d.mrk?'Für den Jass-Trainer gemerkt ✓':'Für den Jass-Trainer merken'}</button>`}`);
+ else if(end&&schau!==null)a=`<button class="btn go" id="zur">Zurück zum Spielen</button>${darf(schau+1)?'<button class="btn" id="wei">Nächstes anschauen</button>':''}${wdhKnopf()}${nsKnopf(nsDaten())}<button class="btn" id="mrk" ${WEB?'hidden':''}>${d.mrk?'Für den Jass-Trainer gemerkt ✓':'Für den Jass-Trainer merken'}</button>`;
+ else if(end)a=(naechstes()<ANZ()?`<button class="btn go" id="nx">${P.wz?`Weiter mit Spiel ${naechstes()+1}`:ANZ()===48&&(P.nr+1)%PARTIE===0?`Runde ${(P.nr+1)/PARTIE+1} beginnen`:'Nächstes Spiel'}</button>`:tur()?(()=>{const W=P.b.reduce((x,y)=>x+y.w,0);return`<p style="width:100%;text-align:center;font-weight:700;margin:0 0 6px">Turnier fertig: ${W} zu ${P.b.reduce((x,y)=>x+y.g,0)} Punkte.${P.tk==='gleich'&&WEB?' Dein Resultat steht in der Rangliste.':''}</p>${WEB&&P.tk==='gleich'?'<button class="btn go" id="zrang">Rangliste ansehen</button>':''}<button class="btn${WEB&&P.tk==='gleich'?'':' go'}" id="zblatt">Spiele anschauen</button><button class="btn" id="nx">Etwas anderes spielen</button>`})():'<button class="btn go" id="nx">Neue Runde</button>')+(tur()?'':(vier()?'<button class="btn" id="vexp">Für Claude exportieren</button>':'')+(P.vr&&P.wer>1?'':'<button class="btn" id="part">Partner korrigieren</button>')+`${nsKnopf(nsDaten())}${vier()?wdhKnopf():'<button class="btn" id="again">Gleiche Karten nochmals</button>'}${d.ueb?'':`<button class="btn" id="mrk" ${WEB?'hidden':''}>${d.mrk?'Für den Jass-Trainer gemerkt ✓':'Für den Jass-Trainer merken'}</button>`}`);
  $('act').innerHTML=a;coach();dots();vrTab();fbZeig()}
 /* ---------- Vergleich nach einem Spiel ---------- */
 const pm=x=>x>0?'+'+x:x<0?'−'+-x:'0',pk=x=>x>0?'plus':x<0?'minus':'';
@@ -2484,7 +2510,7 @@ function vergl(V){const s=st(),u=s.pt[0]-V.cpt[0],an=d.tr!==V.tr||d.by!==V.by,AT
 function stellen(){const f=Object.entries(log).filter(([,x])=>x.first&&['ungenau','fehler'].includes(x.first.g)&&x.d>=1).sort((a,b)=>b[1].d-a[1].d).slice(0,3);return f.length?`<p style="margin-bottom:4px"><b>Hier hast du am meisten verloren:</b></p><div class="vrw">${f.map(([i,x])=>`<button class="btn" data-i="${i}">${x.t?'Ansage':`Stich ${(+i>>2)+1}`}: ${nA(x.t||x.c)}<span>Besser ${nA(x.best)}, im Schnitt rund ${Math.round(x.d)} ${Math.round(x.d)===1?'Punkt':'Punkte'} mehr</span></button>`).join('')}</div>`:'<p>Du hast in diesem Spiel keinen grossen Fehler gemacht.</p>'}
 function schauText(){const s=st(),V=ref();return`<h2>Spiel ${schau+1}: ${s.pt[1]} zu ${s.pt[0]}</h2>${V?vergl(V):''}${stellen()}<p class="small mut">Tippe unten auf eine Karte, um die Erklärung dazu zu sehen.</p>`}
 /* Im Turnier gibt es während dem Spielen nur den Stand */
-function vierText(){const n=P.b.length;return`<h2>Du spielst alle vier Plätze</h2><p>Unten liegen immer nur die Karten des Spielers, der dran ist. Spiel so, als wüsstest du nur, was er sehen und wissen kann.</p><p>${n?`${n} von 48 Spielen sind gespielt.`:'48 Spiele. Du kannst jederzeit aufhören und später weiterspielen.'}</p><p class="small mut">Bewertung und Vergleich mit dem Computer kommen erst nach dem Spiel, damit sie dich nicht beeinflussen. Vertippt? «Karte zurücknehmen» geht.</p>`}
+function vierText(){const n=P.b.filter(Boolean).length;return`<h2>Du spielst alle vier Plätze</h2>${P.wh==null?'':`<p><b>Du wiederholst Spiel ${P.wh+1}.</b> Das alte Resultat ist gelöscht, das neue zählt.</p>`}<p>Unten liegen immer nur die Karten des Spielers, der dran ist. Spiel so, als wüsstest du nur, was er sehen und wissen kann.</p><p>${n?`${n} von 48 Spielen sind gespielt.`:'48 Spiele. Du kannst jederzeit aufhören und später weiterspielen.'}</p><p class="small mut">Bewertung und Vergleich mit dem Computer kommen erst nach dem Spiel, damit sie dich nicht beeinflussen. Vertippt? «Karte zurücknehmen» geht.</p>`}
 function turText(){if(vier())return vierText();const n=P.b.length,R=Math.floor(P.nr/PARTIE),[w,g]=summe(0,n),e=phase==='end',voll=e&&n%PARTIE===0&&n>0,alle=n===48&&e;let q=0;for(let i=0;i<n;i++){const V=ref(i);if(!V){q=null;break}q+=P.b[i].w-V.cpt[0]}
  const[rw,rg]=summe(R*PARTIE,n);
  return alle?`<h2>Turnier beendet: ${w} Punkte</h2><p>Das sind im Schnitt <b>${(w/48).toFixed(1)} Punkte</b> pro Spiel.${q===null?'':` Der Computer holte mit den gleichen Karten ${w-q}, das sind <b>${pm(q)}</b> für dich.`}</p><p>Jetzt kannst du alle Spiele anschauen. Tippe dazu im Punkteblatt auf die Spielnummer.</p>`
@@ -2509,7 +2535,7 @@ function coach(){if(still()){lastC.l=null;$('coach').innerHTML=turText();return}
  if(phase==='end'&&show===-9){const z=[];for(const i of[-2,-1]){if(i===-2&&d.by!=='P'||i===-1&&log[-1])continue;const x=wahl(i);if(x.p===2)z.push([i,x.t])}mv.forEach((c,i)=>{if(state(d,mv.slice(0,i)).turn===2)z.push([i,c])});
   B.innerHTML=`<h2>Partner korrigieren</h2><p>Was hätte er anders machen sollen? Tippe es an. Danach wählst du, was besser gewesen wäre, und spielst ab dort neu.</p><div class="wl">${z.map(([i,c])=>i<0?`<button class="breit" data-i="${i}">Trumpfwahl: ${tN(c)}</button>`:`<button data-i="${i}" aria-label="Stich ${(i>>2)+1}: ${cN(c)}">${pic(c)}Stich ${(i>>2)+1}</button>`).join('')}</div>`;return}
  if(!l){B.innerHTML='<h2>So geht es</h2><p>Du spielst mit deinem Partner gegen zwei Gegner. Alle drei spielt der Computer.</p><p>Nach jeder Karte steht hier, wie gut sie war und warum. Mit «Tipp» zeigt dir der Computer vorher, was er spielen würde.</p>';return}
- if(l.f){const end=phase==='end'||sicht();if(end&&!l.alt){if(l.t){l.hand=d.hands[l.p];l.alt=[...TRS,...(l.p===d.fore?['P']:[])].filter(t=>t!==l.t)}else{const b=state(d,mv.slice(0,show));l.hand=b.h[l.p];l.alt=byHand(legal(l.hand,b.cur?b.cur.m:[],d.tr).filter(c=>c!==l.c))}}
+ if(l.f){const end=phase==='end'||sicht();if(end&&!l.alt){if(l.t){l.hand=d.hands[l.p];l.alt=[...(l.p===d.fore?['P']:[]),...TRS].filter(t=>t!==l.t)}else{const b=state(d,mv.slice(0,show));l.hand=b.h[l.p];l.alt=byHand(legal(l.hand,b.cur?b.cur.m:[],d.tr).filter(c=>c!==l.c))}}
   B.innerHTML=`<p class="mut small" style="margin:0">${l.t?'Trumpfwahl':'Stich '+((show>>2)+1)} · ${PN[l.p]}</p><div class="gr">${l.t?tN(l.t):cN(l.c)}</div>${l.alt?`<p class="small">${l.t?'Seine Karten':'Seine Karten in diesem Moment'}: ${byHand(l.hand).map(cN).join(', ')}.${l.alt.length?'':' Nur diese Karte war erlaubt.'}</p>`:''}`;
   if(lastC.l!==l){lastC.l=l;whyBox($('coach'),l,show)}return}
  if(l.wait){B.innerHTML=`<p class="mut">${l.t?'Deine Trumpfwahl':cN(l.c)} wird bewertet …</p>`;return}
@@ -2563,13 +2589,19 @@ $('hand').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)retur
 $('act').onclick=async e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.b)return bidMine(b.dataset.b);
  if(b.id==='go'){phase='play';run()}
- if(b.id==='zrang'){$('rgbox').open=true;rangliste();$('rgbox').scrollIntoView({block:'start',behavior:'smooth'})}else if(b.id==='zblatt'){$('blatt').scrollIntoView({block:'start',behavior:'smooth'})}else if(b.id==='nx'){if(P.nr+1<ANZ()){P.nr++;bk=null;deal(P.next&&P.next.nr===P.nr?P.next.hands:shuffle())}else{vrWahl();$('vrbox').scrollIntoView({block:'center'})}}
+ if(b.id==='zrang'){$('rgbox').open=true;rangliste();$('rgbox').scrollIntoView({block:'start',behavior:'smooth'})}else if(b.id==='zblatt'){$('blatt').scrollIntoView({block:'start',behavior:'smooth'})}else if(b.id==='nx'){if(P.wz&&P.wz.d){/* zurück zum angefangenen Spiel */const z=P.wz;delete P.wz;P.nr=z.nr;store.set('runde',{P,d:z.d,mv:z.mv,log:z.log});weiter();return}if(naechstes()<ANZ()){P.nr=naechstes();delete P.wz;bk=null;deal(P.next&&P.next.nr===P.nr?P.next.hands:shuffle())}else{vrWahl();$('vrbox').scrollIntoView({block:'center'})}}
  if(b.id==='vexp')vierExport(b);
  if(b.id==='zur')zurueck();
  if(b.id==='wei')anschauen(schau+1);
  if(b.id==='mrk'&&!d.mrk){d.mrk=1;b.textContent='Für den Jass-Trainer gemerkt ✓';const V=ref();jobs.set('gruende/'+d.id+'-trainer',{v:{at:Date.now(),trainer:1,hands:d.hands.map(h=>h.slice()),fore:d.fore,tr:d.tr,by:d.by,mv:mv.slice(),pt:st().pt.slice(),ctr:V?V.tr:null,cby:V?V.by:null,cmv:V?V.cmv:null,cpt:V?V.cpt.slice():null},done:ok=>{if(!ok){d.mrk=0;b.textContent='Merken hat nicht geklappt. Nochmals tippen'}}});flush();akte();merken()}
  if(b.id==='part'){show=-9;coach();dots();zeig()}
  if(b.id==='again')deal(d.hands,1);
+ if(b.id==='wdh'){
+  /* Löschen erst beim zweiten Tippen */
+  if(b.dataset.ja)return wiederholen();
+  b.dataset.ja=1;
+  b.textContent=`Nochmals tippen: Resultat von Spiel ${nrA()+1} löschen und neu spielen`;
+ }
  if(b.id==='undo'&&(!still()||vier())){const i=back();if(i<0)return;tok++;mv=mv.slice(0,i);for(const k in fo)if(+k>=i)delete fo[k];if(show>i&&fo[show]===undefined&&!log[show])show=null;phase='play';run()}
  if(b.id==='tip'){const t=tok,p=ev;b.disabled=true;try{const{o}=await p;if(t!==tok)return;let c=o[0].c;const s=st(),H=s.h[s.turn];if(!mv.length&&d.by==='P'){const R=rule(H,d.tr);c=R.c[0]}else{const f=facts(pub(),mv,H),Z=zuerst(d,f,H);c=Z?Z.c[0]:bauer(d,f,H)||c}tip=c;draw()}catch(x){fail()}}};
 $('dots').onclick=e=>{const b=e.target.closest('button[data-i]');if(b)pickCard(+b.dataset.i)};
@@ -2614,12 +2646,30 @@ BE.watch(async u=>{
   schritt(3);
   const karten=y=>Object.fromEntries(['ko','nm','h','m','cm','ct','cb'].filter(k=>y[k]).map(k=>[k,y[k]]));
   /* Statistik von anderen Geräten ergänzen */
-  const ergaenze=(L,rd)=>{const da=new Set(L.map(x=>x.r+'/'+x.i));for(const r of rd)for(const g of r.g||[])if(!da.has(r.id+'/'+g.i))L.push({r:r.id,i:g.i,a:r.tk==='vier'?'v':r.art,k:r.tk,tid:r.tid,at:g.at,t:g.t,by:g.by,f:g.f,w:g.w,c:g.c,...karten(g)});return L};
+  const ergaenze=(L,rd)=>{const da=new Map(L.map((x,k)=>[x.r+'/'+x.i,k]));for(const r of rd)for(const g of r.g||[]){/* Wiederholt auf einem anderen Gerät: das neuere Resultat gilt */const k=da.get(r.id+'/'+g.i);if(k===undefined||g.at>L[k].at)L[k===undefined?L.length:k]=({r:r.id,i:g.i,a:r.tk==='vier'?'v':r.art,k:r.tk,tid:r.tid,at:g.at,t:g.t,by:g.by,f:g.f,w:g.w,c:g.c,...karten(g)})}return L};
   const L=ergaenze(get('stat',[]),rd);
   /* Runden von früher, bei denen die Karten noch nicht mitgespeichert wurden, aus den aufgehobenen Spielen ergänzen */
   const A=get('akten',{}),RF={},NA={},KO={},neu=new Set;for(const k of['runde','runde-n','runde-t','runde-v']){const P=(get(k,null)||{}).P;if(P)RF[P.id]=P.ref||{},NA[P.id]=P.nm,KO[P.id]=JSON.stringify({o:P.ord||null,f:P.fore,N:P.nm})}
   for(const x of L)if(!x.i&&!x.ko&&KO[x.r]){x.ko=KO[x.r];neu.add(x.r)}
   for(const x of L){const a=(A[x.r]||{})[x.i],V=(RF[x.r]||{})[x.i];if(x.m||!a||a.mv.length!==36)continue;x.h=a.d.hands.flat().join('');x.m=a.mv.join('');const N=(NA[x.r]||[])[Math.floor(x.i/12)];if(N)x.nm=N;if(V){x.cm=V.cmv.join('');x.ct=V.tr;x.cb=V.by}neu.add(x.r)}
+  /* Auf einem anderen Gerät wiederholt: Punkteblatt und aufgehobenes Spiel hier nachführen */
+  const paare=(t,n)=>t.match(/../g).reduce((a,c,i)=>{(a[Math.floor(i/n)]||(a[Math.floor(i/n)]=[])).push(c);return a},[]);
+  let aktenNeu=false;
+  for(const k of['runde','runde-v']){
+   const R=get(k,null);
+   if(!R||!R.P||R.P.art!=='v'||!Array.isArray(R.P.b))continue;
+   for(const x of L){
+    const a=(A[x.r]||{})[x.i];
+    if(x.r!==R.P.id||x.weg||x.i===R.P.wh||!R.P.b[x.i]||!x.m||!a||a.mv.join('')===x.m)continue;
+    R.P.b[x.i]={w:x.w,g:157-x.w,t:x.t,by:x.by,f:x.f};
+    const N={d:{id:x.r+'-'+x.i,hands:paare(x.h,9),fore:x.f,tr:x.t,by:x.by,cnt:1,tal:1},mv:paare(x.m,1).flat(),log:{}};
+    A[x.r][x.i]=N;
+    if(R.P.nr===x.i&&R.d.cnt)Object.assign(R,N);
+    set(k,R);
+    aktenNeu=true;
+   }
+  }
+  if(aktenNeu)set('akten',A);
   L.sort((a,b)=>a.at-b.at);set('stat',L);if(neu.size)set('senden',[...new Set([...get('senden',[]),...neu])]);
   /* Angefangenes Turnier von einem anderen Gerät übernehmen: Das letzte fertige Spiel wird angezeigt, danach geht es mit dem nächsten weiter */
   for(const A of['t','v']){const V=A==='v',r=rd.filter(x=>x.art==='t'&&(x.tk==='vier')===V).sort((a,b)=>b.start-a.start)[0],g=r&&r.g.slice().sort((a,b)=>a.i-b.i),l=g&&g[g.length-1],k0=g&&g[0].ko&&JSON.parse(g[0].ko);
