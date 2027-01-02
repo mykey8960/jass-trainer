@@ -57,6 +57,17 @@ svg.fz{background-size:contain;background-position:center;background-repeat:no-r
 .nsh{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 9px;font-size:14px;min-height:20px}.nsh svg{width:14px;height:14px;vertical-align:-2px;background-color:#fdfcf8!important}
 .nstxt{text-align:center;margin:10px 0;min-height:26px}.nsb{display:flex;gap:10px}.nsb button{flex:1;min-height:50px}.nss{min-height:60px;margin-top:10px}.nsk{margin:8px 0 2px!important}.nsl{margin:0 0 6px;padding-left:20px;font-size:15px}.nsl li{margin:3px 0}.nsx{color:var(--bad);font-weight:600}
 </style>
+<style>
+#prD{border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);padding:14px clamp(10px,2vw,22px);width:min(1180px,calc(100vw - 16px));max-width:none;max-height:calc(100dvh - 16px);overflow:auto}#prD::backdrop{background:rgba(0,0,0,.55)}
+.prl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 0}.prl span{font-weight:600;font-size:15px;flex:0 0 9.5em}.prl button{min-width:44px;min-height:40px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:15px;font-weight:600}.prl .da{color:var(--ok)}.prl [aria-current=true]{background:var(--felt);border-color:var(--felt);color:#fff}
+.prti{font-size:20px;margin:16px 0 8px}.prti span{display:block;font:400 15px/1.4 "Source Sans 3",system-ui,sans-serif;color:var(--mut)}
+.prg2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}.prg2 h3{font-size:18px;margin:4px 0 8px}
+.nsp.prw{outline:2px solid var(--gold);outline-offset:2px;border-radius:10px}.prhier{color:var(--ok);font-size:18px}.prnav{flex-wrap:wrap}.prnav button,.prend button{flex:1 1 120px;padding:8px 6px}
+.prt{margin-top:12px;font-size:14px}.prt td{white-space:nowrap}.prt .w{font-weight:700;background:light-dark(#dcefe1,#22442f)}.prt svg{width:14px;height:14px;vertical-align:-2px}
+.prh{display:flex;flex-wrap:wrap;gap:12px 10px}.prk{width:62px;border:0;background:none;padding:0;text-align:center}.prk .pc{display:block;width:100%}.prk small{display:block;font-size:13px;line-height:1.25;margin-top:6px}.prk:disabled{cursor:default;opacity:.45}.prg .pc{box-shadow:0 0 0 3px var(--bad)}.prv .pc{box-shadow:0 0 0 3px var(--ok)}.prk[aria-pressed=true]{background:var(--gold);color:#1d1606;border-radius:10px;box-shadow:0 0 0 6px var(--gold)}
+.prd{min-height:50px;margin:12px 0}#prT{display:block;width:100%;min-height:90px;margin:6px 0 12px;font:inherit;font-size:16px;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}.prtx p{margin:0 0 9px}.prend{flex-wrap:wrap;margin-top:14px}
+@media(max-width:800px){.prg2{grid-template-columns:minmax(0,1fr);gap:14px}.prl span{flex-basis:100%}}
+</style>
 <div id="warte" class="box" role="status">Dein Konto wird geladen …</div><main class="main" id="haupt" hidden>
 <section class="felt" aria-label="Jasstisch"><div class="bar"><span id="info">Karten werden gemischt …</span><span id="pts"></span></div><div class="tab" id="tab"></div><div class="me" id="me" role="status"></div><div class="hand" id="hand"></div><div id="ich" class="ich"></div><div class="act" id="act"></div></section>
 <style>
@@ -85,7 +96,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;p
 <section class="blatt" aria-label="Punkteblatt"><div class="row" style="justify-content:space-between"><h2>Punkteblatt</h2><span class="small mut" id="bstand"></span></div><div id="brund" class="row" style="gap:6px;margin-top:8px"></div><table id="blatt"></table><p class="small mut" id="blleg" hidden style="margin:8px 0 0">Angr. und Vert.: so viele Punkte hast du im Angriff und in der Verteidigung verschenkt, nach der Rechnung des Computers. 0 ist das Beste. Grün hinterlegt ist die Trumpfpartei, sie ist im Angriff.</p><p class="small mut" id="save" role="status" style="margin:10px 0 0"></p></section>
 <section class="box" style="grid-column:1"><details id="stbox"><summary>Statistik</summary><div id="stat"></div></details><details id="rgbox" hidden><summary>Rangliste Turnier, gleiche Karten</summary><div id="rang"></div></details></section>
 </main></div>
-<footer class="spo"><section class="inv" aria-labelledby="invT"><h2 id="invT">Freunde einladen</h2><p>Kennst du jemanden, der gerne jasst? Schick den Link weiter.</p><div class="invb"><a href="https://wa.me/?text=Hoi%21%20Mit%20dem%20Jass-Trainer%20kannst%20du%20den%20Schieber%20%C3%BCben%20und%20gegen%20den%20Computer%20spielen.%20Gratis%2C%20direkt%20im%20Browser%20und%20mit%20Original-Jasskarten.%20Probier%20es%20aus%3A%20https%3A//mykey8960.github.io/jass-trainer/" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:?subject=Jass-Trainer%3A%20%C3%9Cbe%20den%20Schieber%20gratis&amp;body=Hoi%21%20Mit%20dem%20Jass-Trainer%20kannst%20du%20den%20Schieber%20%C3%BCben%20und%20gegen%20den%20Computer%20spielen.%20Gratis%2C%20direkt%20im%20Browser%20und%20mit%20Original-Jasskarten.%20Probier%20es%20aus%3A%0D%0Ahttps%3A//mykey8960.github.io/jass-trainer/">E-Mail</a><button type="button" id="invK">Link kopieren</button><button type="button" id="invS" hidden>Teilen …</button></div><p id="invM" role="status"></p></section><a href="https://vitafresh.ch/" target="_blank" rel="noopener sponsored"><img src="https://vitafresh.ch/cdn/shop/files/vitafresh-logo-dunkel.svg" alt="" referrerpolicy="no-referrer" onerror="this.remove()"><span>VitaFresh · Sponsor der Seite</span></a><p class="agm">Kartenbilder <a href="https://agm.ch/de/" target="_blank" rel="noopener">mit freundlicher Genehmigung von AGM AGMüller, Neuhausen am Rheinfall</a></p><p class="cop">© 2026 Max Kilcher · Stand 2026-12-30 · R2 / S44 / T33</p><details class="imp"><summary>Impressum und Haftung</summary><div><p><b>Betreiber</b><br>Max Kilcher, Chlederenweg 21, 4112 Bättwil, Schweiz<br>E-Mail: <a href="mailto:max.kilcher@gmail.com">max.kilcher@gmail.com</a></p><p><b>Art der Seite</b><br>Private, nicht kommerzielle Seite zum Üben des Schieber-Jass. Sie ist gratis und wird es bleiben. Es wird nicht um Geld gespielt.</p><p><b>Haftung für Inhalte</b><br>Lösungen, Begründungen und die Spielweise des Computers sind nach bestem Wissen erstellt, aber ohne Gewähr. Jassen hat viele Hausregeln, und manche Entscheide kann man auch anders sehen. Eine Garantie, dass man durch das Üben besser jasst, gibt es nicht.</p><p><b>Haftung für Links</b><br>Für Inhalte von verlinkten fremden Seiten, zum Beispiel des Sponsors, sind allein deren Betreiber verantwortlich.</p><p><b>Urheberrecht</b><br>Texte, Übungen und Programm gehören Max Kilcher. Die Kartenbilder gehören <a href="https://agm.ch/de/" target="_blank" rel="noopener">AGM AGMüller, Neuhausen am Rheinfall</a>, und werden mit freundlicher Genehmigung verwendet. Sie dürfen nicht kopiert werden.</p><p><b>Datenschutz</b><br>Was gespeichert wird, steht in den häufigen Fragen auf der Startseite.</p></div></details></footer>
+<footer class="spo"><section class="inv" aria-labelledby="invT"><h2 id="invT">Freunde einladen</h2><p>Kennst du jemanden, der gerne jasst? Schick den Link weiter.</p><div class="invb"><a href="https://wa.me/?text=Hoi%21%20Mit%20dem%20Jass-Trainer%20kannst%20du%20den%20Schieber%20%C3%BCben%20und%20gegen%20den%20Computer%20spielen.%20Gratis%2C%20direkt%20im%20Browser%20und%20mit%20Original-Jasskarten.%20Probier%20es%20aus%3A%20https%3A//mykey8960.github.io/jass-trainer/" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:?subject=Jass-Trainer%3A%20%C3%9Cbe%20den%20Schieber%20gratis&amp;body=Hoi%21%20Mit%20dem%20Jass-Trainer%20kannst%20du%20den%20Schieber%20%C3%BCben%20und%20gegen%20den%20Computer%20spielen.%20Gratis%2C%20direkt%20im%20Browser%20und%20mit%20Original-Jasskarten.%20Probier%20es%20aus%3A%0D%0Ahttps%3A//mykey8960.github.io/jass-trainer/">E-Mail</a><button type="button" id="invK">Link kopieren</button><button type="button" id="invS" hidden>Teilen …</button></div><p id="invM" role="status"></p></section><a href="https://vitafresh.ch/" target="_blank" rel="noopener sponsored"><img src="https://vitafresh.ch/cdn/shop/files/vitafresh-logo-dunkel.svg" alt="" referrerpolicy="no-referrer" onerror="this.remove()"><span>VitaFresh · Sponsor der Seite</span></a><p class="agm">Kartenbilder <a href="https://agm.ch/de/" target="_blank" rel="noopener">mit freundlicher Genehmigung von AGM AGMüller, Neuhausen am Rheinfall</a></p><p class="cop">© 2026 Max Kilcher · Stand 2027-01-02 · R2 / S45 / T34</p><details class="imp"><summary>Impressum und Haftung</summary><div><p><b>Betreiber</b><br>Max Kilcher, Chlederenweg 21, 4112 Bättwil, Schweiz<br>E-Mail: <a href="mailto:max.kilcher@gmail.com">max.kilcher@gmail.com</a></p><p><b>Art der Seite</b><br>Private, nicht kommerzielle Seite zum Üben des Schieber-Jass. Sie ist gratis und wird es bleiben. Es wird nicht um Geld gespielt.</p><p><b>Haftung für Inhalte</b><br>Lösungen, Begründungen und die Spielweise des Computers sind nach bestem Wissen erstellt, aber ohne Gewähr. Jassen hat viele Hausregeln, und manche Entscheide kann man auch anders sehen. Eine Garantie, dass man durch das Üben besser jasst, gibt es nicht.</p><p><b>Haftung für Links</b><br>Für Inhalte von verlinkten fremden Seiten, zum Beispiel des Sponsors, sind allein deren Betreiber verantwortlich.</p><p><b>Urheberrecht</b><br>Texte, Übungen und Programm gehören Max Kilcher. Die Kartenbilder gehören <a href="https://agm.ch/de/" target="_blank" rel="noopener">AGM AGMüller, Neuhausen am Rheinfall</a>, und werden mit freundlicher Genehmigung verwendet. Sie dürfen nicht kopiert werden.</p><p><b>Datenschutz</b><br>Was gespeichert wird, steht in den häufigen Fragen auf der Startseite.</p></div></details></footer>
 <script>
 /* ---------- Freunde einladen ----------
    «Teilen …» öffnet das Teilen-Fenster des Geräts und erscheint nur, wenn der Browser das kann */
@@ -2070,7 +2081,7 @@ function keepGame(){if(!db||!d.by)return;const D=d,s=st();jobs.set('spiele/'+D.i
 /* ---------- An Max melden ----------
    Der Spieler beschreibt, was hier falsch gespielt wurde. Gespeichert wird die ganze Stellung: Karten, Vorhand, Trumpf, Züge.
    Max sieht die Meldungen im Report, prüft sie und exportiert die richtigen für Claude */
-const MLF='30.12.2026, Spielen Nr. 44';
+const MLF='02.01.2027, Spielen Nr. 45';
 /* Im Training: Für welches Spiel der Spieler die Stiche aufgedeckt hat. Beim nächsten Spiel sind sie wieder verdeckt */
 let stOffen=null;
 /* Freundlicher Hinweis am Ende der Runde, wenn mit Anzeigen gespielt wurde. Tipps sind erlaubt */
@@ -2214,7 +2225,7 @@ function vrWahl(){if(!(tur()&&P.tk==='gleich'&&RUNDEN[P.tid]&&P.b.length<48))set
  <button class="btn" data-w="n">Training, 12 Spiele<span>Zufällige Karten, mit Tipp und Bewertung nach jeder Karte</span></button>
  ${WEB&&WEB.tk==='zufall'?'':gs==='frei'?`<button class="btn" data-w="tg">Turnier, gleiche Karten für alle · ${rName(TID)}<span>48 Spiele. Alle spielen die gleichen Blätter, jeder in anderer Reihenfolge${WEB?'. Jede Runde kannst du nur einmal spielen, danach kommt die nächste. Dein Nickname und deine Punkte kommen in die Rangliste':''}</span></button>`:`<button class="btn" disabled>Turnier, gleiche Karten für alle · ${rName(TID)}<span>${gs==='fertig'?'Alle Runden gespielt. Deine Resultate stehen in der Rangliste. Neue Runden folgen.':gs==='laeuft'?(art()==='t'?'Läuft gerade. Schliess dieses Fenster und spiel weiter.':'Läuft. Oben bei «Turnier weiterspielen» geht es weiter, wo du aufgehört hast.'):'Schon angefangen. Es geht dort weiter, wo du aufgehört hast, sobald deine Runde geladen ist.'}</span></button>`}
  ${WEB&&WEB.tk==='gleich'?'':gs==='laeuft'?'<button class="btn" disabled>Turnier, zufällige Karten<span>Spiel zuerst das Turnier mit gleichen Karten fertig.</span></button>':'<button class="btn" data-w="tz">Turnier, zufällige Karten<span>48 Spiele wie an einem echten Turnier</span></button>'}
- ${!maxk()?'':(vier()&&(P.b.length<48||P.wh!=null)?'<button class="btn" disabled>48 Spiele, alle vier Plätze<span>Läuft gerade. Schliess dieses Fenster und spiel weiter.</span></button>':R('v')?'':!aktSatz()?'<button class="btn" disabled>48 Spiele, alle vier Plätze<span>Alle drei Sätze sind gespielt. Exportiere sie unten für Claude.</span></button>':'<button class="btn" data-w="v4">48 Spiele, alle vier Plätze · Satz '+vNr(aktSatz())+' von '+VSID.length+'<span>Nur für dich, Max: Du spielst alle vier Spieler und siehst immer nur die Karten dessen, der dran ist</span></button>')+VSID.map(v=>[v,new Set(store.get('stat',[]).filter(x=>x.a==='v'&&x.tid===v&&!x.weg).map(x=>x.i)).size]).filter(x=>x[1]).map(([v,n])=>`<button class="btn" data-w="ex" data-v="${v}">Satz ${vNr(v)}: für Claude exportieren<span>${n} von 48 Spielen, als Datei herunterladen</span></button>`).join('')}
+ ${!maxk()?'':(vier()&&(P.b.length<48||P.wh!=null)?'<button class="btn" disabled>48 Spiele, alle vier Plätze<span>Läuft gerade. Schliess dieses Fenster und spiel weiter.</span></button>':R('v')?'':!aktSatz()?'<button class="btn" disabled>48 Spiele, alle vier Plätze<span>Alle drei Sätze sind gespielt. Exportiere sie unten für Claude.</span></button>':'<button class="btn" data-w="v4">48 Spiele, alle vier Plätze · Satz '+vNr(aktSatz())+' von '+VSID.length+'<span>Nur für dich, Max: Du spielst alle vier Spieler und siehst immer nur die Karten dessen, der dran ist</span></button>')+VSID.map(v=>[v,new Set(store.get('stat',[]).filter(x=>x.a==='v'&&x.tid===v&&!x.weg).map(x=>x.i)).size]).filter(x=>x[1]).map(([v,n])=>`<button class="btn" data-w="ex" data-v="${v}">Satz ${vNr(v)}: für Claude exportieren<span>${n} von 48 Spielen, als Datei herunterladen</span></button>`).join('')+`<button class="btn" data-w="pr">21 Stellen prüfen<span>Nur für dich, Max: 14 klare Stellen und 7 Ansichtssachen aus den 200 Spielen. ${prFertig()} von 21 beantwortet</span></button>`}
  </div>
  <p class="small mut">Im Turnier gibt es keine Tipps, kein Zurück und kein Nochmals. Nach jeder Runde mit 12 Spielen kannst du sie anschauen.${WEB?' Du kannst jederzeit aufhören oder dich abmelden und das Turnier später weiterspielen, auch an einem anderen Gerät. Dort geht es mit dem nächsten Spiel weiter.':''}</p><button class="btn" data-w="x">Schliessen</button>`;if($('nick'))$('nick').value=PN[0];b.scrollIntoView({block:'nearest'})}
 /* ---------- Zweiter Rechner: spielt zufällige Spiele nebenbei selbst durch ---------- */
@@ -2516,6 +2527,216 @@ const nsDaten=()=>({h:d.hands.flat().join(''),m:mv.join(''),f:d.fore,t:d.tr,by:d
 const nsComputer=V=>({...nsDaten(),m:V.cmv.join(''),t:V.tr,by:V.by,k:`Spiel ${nrA()+1}, vom Computer gespielt`});
 /* Beide Knöpfe nach dem Spiel. Der Computer rechnet nebenbei: Ist er noch nicht fertig, füllt vrTab() den Platz später */
 const nsBeide=()=>nsKnopf(nsDaten(),'Mein Spiel nachspielen')+'<span id="nsC" style="display:contents"></span>';
+/* ---------- 21 Stellen prüfen (nur für Max) ----------
+   Stellen aus dem Bericht «200 Spiele» vom 01.01.2027: 14 klare Stellen und 7 Ansichtssachen.
+   Max sieht das Spiel von Anfang an mit allen vier Händen, wählt seine Karte und schreibt einen Kommentar.
+   Es wird nichts gerechnet, alle Zahlen stammen aus dem Bericht. Die Antworten liegen auf dem Gerät (store 'pruef21') und gehen mit dem Export an Claude.
+   PRG = Spiele: [Nummer, Vorhand, Trumpf, Ansage, Punkte Ich und Partner, Züge]
+   PRZ = Stellen: [Spiel, Stich, Spieler, Hand, gespielt, Vorschlag, Punkte mehr, ±, % besser, % schlechter, dann +, dann −, 1 klar / 0 Ansichtssache, Art, Bekannt war, für den Vorschlag, für die gespielte Karte] */
+const PRG=[
+[38,2,"K","M",73,"KUK6HTKOK9EOSTK8K7ETH6KTKAKKS7H8SAS6S9SUEAE9HOE6S8SOH9SKEKE7EUH7HUE8HKHA"],
+[53,1,"E","P",79,"ETE6E9EAH9HOHKHAK8KKK6KTEKS7S8E8EOK9HUE7K7SUKAEUKOS6HTKUS9H6SOSTSKSAH7H8"],
+[59,3,"U","M",26,"H6HUHKH9H7HTHASUH8SOKOKKHOKAKUETE6E9EAE8K6K8E7K7SAS7S6STEUK9EKSKS9S8EOKT"],
+[69,1,"E","P",25,"EOE7E9E8EUEKS8SUSAEAS9SOKAK7K6ETKKK9K8H7SKH8HTS6STHKKUS7H6KTHAH9HUHOE6KO"],
+[80,0,"K","P",42,"HOH8H9HUS7SUSAK9E8EUE9EAK6K7S9K8SKKKKASTS6H6KOHTSOE6S8H7KUKTEOETHKEKE7HA"],
+[102,2,"E","M",95,"EUE8E9KUEAE7H7S9EOEKHUSTETHKSOE6KOKAS7K8SAH8S8SUSKH6K9S6KKHOK6KTHTHAH9K7"],
+[108,0,"H","M",157,"HUHTHKH6KAKTKUK9K6K7H9KKKOE8EOK8S7SAH7SUHAS9ETS6HOSTE7EUSOE6SKE9S8EKH8EA"],
+[120,0,"U","M",74,"S6S9S7SUS8E9STSOEKETHAEUK9KKKAK6H6HTHKH9EOEAKUE7SKSAKOHOE6E8K8H8HUKTH7K7"],
+[122,2,"S","P",111,"S8SOSAS6SUH7STE8HOHASKHUH6H9S7H8K9KOK6KAHKS9K7HTKUKKE7E9EAEUEOETK8EKE6KT"],
+[144,0,"E","P",68,"EKE7E8E6KAK6K8K7HAH8H7H6SKSUK9SAS9SOS6H9S7STEAEUKUKOKKETHKHOHTE9S8EOKTHU"],
+[145,1,"E","M",62,"EAE7K8E6E9S7H9EKE8H7SUK6KUKAKTHOKKH8H6ETKOK9HKS8STHTSAS9HASOHUEUK7S6SKEO"],
+[157,1,"K","P",70,"KOK6K9K8K7KAS9SUEAE8E6KTE9S6EOEUEKH6ETH7E7S7H8HOSKS8HKSAHAHTHUKKH9STSOKU"],
+[160,0,"S","M",81,"SUS7ETSOSKS6E7STH6HAH8KTH7EOK6H9HKHTKUK8E8EUKOEAEKS8K9KAHUHOKKE6S9K7E9SA"],
+[163,3,"K","P",126,"K7K8K9KUE8E9EAKOK6KAS7KTEKE7E6EOHKH9HUHASAKKS6S9SKH8SOSTS8EUSUH6ETH7HTHO"],
+[171,3,"S","M",14,"SUSTSOS8KOKAK9K6EKE8S6S7HAH8HOH6SKH9E9E7KTHUKUK7EAK8EUEOKKH7SAHTS9ETE6HK"],
+[179,3,"U","P",58,"K9KUK7KKS6SUS8SOS7STSAS9KAEKK6KTEUE6EOE8SKHAHUETH6H7HOHKHTE7H9H8KOEAK8E9"],
+[184,0,"S","M",144,"S9E9SASTSUE7S8S6HAHOH8H9K6KTSKKOEAETEOHKK9K8KUKAHUSOK7E6H6EUS7H7KKHTE8EK"],
+[186,2,"K","M",111,"KUK6KKKOK8K7HOE7KTK9E6HTSUSTS9S7EAE8H7KAHAH9ETH6E9SKEKHUEOHKS8S6EUSAH8SO"],
+[188,0,"H","M",109,"HUHOHTHAH9H7HKS6K8KOK9KTKKK6KAH6SOSASKS7E9ETEAH8SUS9E8E7EOSTK7EKE6EUS8KU"],
+[197,1,"H","P",35,"H7H6H8HAEOEAE8E6HKH9HUK6SASOS9HTKAK9KTHOKKE9K8K7KOETS6E7KUS7EKEUS8SUSKST"]];
+const PRZ=[
+[38,3,2,["K7","KK","S6","E9","SO","EU","HK"],"K7","S6",15.5,2.6,82,15,20.6,-10.1,1,"Trumpf ziehen","Kreuz ist Trumpf, der Partner hat angesagt und spielt aus. Links und ich haben schon keinen Trumpf mehr gegeben. Kreuz Ass und Kreuz 10 sind also sicher beide bei Rechts.","Mit der Kreuz 7 schenkt er Rechts einen Stich, und nimmt Rechts mit der 10, schlägt das Ass danach auch noch den König. Die Schaufel 6 kostet keine Punkte, und zwei Trümpfe bleiben zum Stechen.","Die Kreuz 7 holt einen von zwei gegnerischen Trümpfen weg."],
+[102,3,2,["EO","E6","K8","S8","K9","K6","H9"],"EO","K8",12.9,3.5,63,37,25.9,-9.2,1,"Trumpf ziehen","Ecken ist Trumpf, der Partner hat angesagt und spielt aus. Rechts und ich haben keinen Trumpf mehr. Ecken König und Ecken 10 sind also sicher beide bei Links.","Die Dame verliert gegen den König, und die 10 schlägt danach auch die Ecken 6. Besser eine schwache Farbe spielen und beide Trümpfe behalten.","Die Dame holt den König heraus. Links kann danach nur noch einmal stechen."],
+[59,6,1,["E7","S6","EU","S9"],"E7","S9",12.2,2.1,67,0,18.2,0,1,"Wegwerfen","Undenufe, Links hat angesagt und macht den Stich mit der Kreuz 6. Rechts ist sein Partner und kann frei wegwerfen. Die Ecken 6 ist schon gefallen.","Ecken 7, Ecken Bauer und Schaufel 6 sind alle Bock. Die Schaufel 9 ist die einzige schwache Karte, also weg damit.","Mit der Schaufel 9 hätte er nach der 6 noch eine zweite Schaufel. Das nützt hier kaum etwas."],
+[184,8,2,["H6","E8"],"H6","E8",8.7,1.2,41,0,21,0,1,"Letzte Stiche","Schaufel ist Trumpf, ich habe angesagt, der Partner spielt aus. Weder Links noch ich haben noch Herz. Herz 10 und Herz 7 sind also sicher bei Rechts.","Auf die Ecken 8 muss Links Ecken angeben oder mit der Schaufel 7 stechen, falls er sie hat. Danach ist unsere letzte Karte eher gut.","Habe ich die Schaufel 7, kann ich auch die Herz 6 stechen. Oft läuft es auf das Gleiche hinaus."],
+[108,8,1,["E6","EA"],"E6","EA",8.1,0.6,73,0,11,0,1,"Letzte Stiche","Herz ist Trumpf, ich habe angesagt. Der letzte Trumpf, die Herz 8, ist sicher bei mir. Ich spiele die Schaufel Dame, Rechts hat noch Ecken Ass und Ecken 6.","Der letzte Stich gehört sicher mir, dort ist das Ass verloren. Jetzt kann Links noch den Schaufel König haben. Das ist die einzige Chance, die 11 Punkte zu retten.","Ein Ass gibt man sonst nicht in einen fremden Stich. Verloren wäre es hier aber so oder so."],
+[69,3,3,["SA","ET","KK","SK","ST","H6","E6"],"SA","E6",7.8,2.2,75,19,12.9,-9.4,1,"Ass anspielen","Ecken ist Trumpf, Links hat angesagt und spielt aus. Rechts und der Partner haben keinen Trumpf mehr. Das Trumpf-Ass ist also sicher bei mir.","Mit der Ecken 6 holt er das Trumpf-Ass billig heraus. Die Ecken 10 bleibt als einziger Trumpf, und danach laufen die Schaufeln.","Habe ich noch Schaufel und steche nicht, ist das Schaufel Ass sofort daheim."],
+[145,6,3,["HK","SA","HA","S6"],"HK","HA",6.4,1.3,79,15,9.4,-7.6,1,"Wegwerfen","Ecken ist Trumpf, Rechts hat angesagt und macht den Stich mit der Kreuz Dame. Links ist sein Partner und darf schmieren. Stechen könnte höchstens noch der Ecken Bauer.","Das Herz Ass bringt 11 statt 4 Punkte. Danach ist der Herz König Bock, es geht also nichts verloren.","Ein Ass wirft man eigentlich nicht weg. Hätte ich den Bauer noch versteckt, bekäme ich 7 Punkte mehr."],
+[53,5,2,["E7","EU","KO","S9","H7"],"E7","EU",6.2,1.4,85,14,8.6,-7.5,1,"Einzelfall","Ecken ist Trumpf, Links spielt die Ecken Dame. Der Partner hat die zwei letzten Trümpfe, Bauer und 7, und gibt als Letzter.","Mit dem Bauer holt er diesen Stich, und die 7 ist danach der einzige Trumpf und macht noch einen.","Man könnte den Bauer für einen fetteren Stich sparen. Dann verschenkt man aber diesen."],
+[160,5,1,["HT","EU","K9","HO","S9"],"HT","S9",6.1,1.3,75,22,9.7,-5.6,1,"Einzelfall","Schaufel ist Trumpf, der Bauer ist gefallen. Ich spiele den Herz König, und der ist Bock. Rechts hat das Nell, das ist jetzt der höchste Trumpf.","Das Nell holt den Stich sicher. Mit der Herz 10 schenkt er uns 10 Punkte. Die Herz Dame ist in der Rechnung auch nicht besser.","Das Nell macht auch später sicher einen Stich, vielleicht einen fetteren."],
+[188,6,3,["EA","E7","EK","E6"],"EA","EK",5.7,0.6,76,0,7.5,0,1,"Ass vor König","Herz ist Trumpf, die Herz 8 ist noch draussen. Links kann den Stich mit Ecken Ass oder Ecken König nehmen. Ich spiele nach ihm und habe angesagt.","Beide schlagen die Ecken 10 gleich gut. Sticht jemand, verliert er mit dem König 4 statt 11 Punkte und hat das Ass noch.","Sticht niemand, wären die 11 Punkte gleich daheim, und das Ass ist für den Partner klarer."],
+[186,5,3,["EA","H9","SK","S6","SO"],"EA","SO",5.3,2.6,59,34,17.1,-14,1,"Ass anspielen","Kreuz ist Trumpf, der Partner hat angesagt. Nur das Kreuz Ass ist noch draussen, und es ist sicher beim Partner. Links ist sein Gegner und spielt aus.","Das Ecken Ass kann der Partner abstechen. Sticht er dagegen die Schaufel Dame, kostet das wenig, und das Ecken Ass ist danach vor Trumpf sicher.","Von Ecken sind erst zwei Karten weg. Hat der Partner noch Ecken und sticht nicht, ist das Ass daheim."],
+[80,7,2,["E6","KT","EK"],"E6","KT",5,1.3,79,19,7.6,-5.1,1,"Letzte Stiche","Kreuz ist Trumpf, der Partner hat angesagt. Draussen ist nur noch der Trumpf-Bauer. Rechts spielt die Schaufel Dame, der Partner kann mit der Kreuz 10 stechen.","Hat Rechts oder ich den Bauer, macht die 10 diesen Stich sicher. Wartet er, fällt sie meistens unter den Bauer.","Links gibt nach ihm. Hat Links den Bauer, sind die 10 Punkte sofort weg."],
+[122,8,1,["EA","K8"],"EA","K8",3.8,0.4,70,30,6,-1,1,"Letzte Stiche","Alle Trümpfe sind weg. Draussen sind nur noch fünf Ecken und die Kreuz 10. Rechts hat Ecken Ass und Kreuz 8 und spielt aus.","Zuerst die Kreuz 8, dann macht das Ecken Ass sicher den letzten Stich. Der zählt 5 Punkte extra.","Böcke gehören auf den Tisch, und mit dem Ass zuerst kann man sich nicht verzählen."],
+[157,8,2,["HU","KU"],"HU","KU",3,0,100,0,3,0,1,"Letzte Stiche","Kreuz ist Trumpf. Ich spiele das Herz Ass, Rechts gibt die 10. Links hat keine Schaufel mehr, darum ist der Kreuz König sicher bei ihm. Links gibt nach dem Partner und kann stechen.","Mit dem Trumpf-Bauer sind 21 Punkte sicher. Der letzte Stich ist weniger wert.","Den eigenen Partner sticht man sonst nicht ab."],
+[120,1,2,["S7","ST","HA","KK","HK","KU","HO","H8","K7"],"S7","ST",23.4,4.6,67,18,38.8,-13.6,0,"Zeichen","Undenufe, ich habe angesagt und spiele die Schaufel 6. Der Partner hat Schaufel 7 und Schaufel 10.","Der Stich gehört uns sicher. Die 10 bringt sofort 10 Punkte, und die 7 macht später oft selbst einen Stich.","Die Abmachung: Mit der 7 zu zweit weiss ich, dass meine Schaufeln weiterlaufen. Ein Mensch nützt das vielleicht besser als der Computer."],
+[197,5,2,["KA","E9","ET","S7","SU"],"KA","S7",9.4,2.6,65,27,18.3,-9.1,0,"Ass anspielen","Herz ist Trumpf. Nur die Herz Dame ist noch draussen, und sie ist sicher bei einem Gegner. Der Partner spielt aus.","Mit der Schaufel 7 riskiert er keine Punkte. Das Kreuz Ass kann abgestochen werden.","Von Kreuz ist erst eine Karte weg. Die Gegner haben wohl noch Kreuz und geben vielleicht nur an. Später läuft das Ass kaum mehr."],
+[144,5,1,["S6","ST","KK","E9","S8"],"S6","E9",8.6,3.1,64,16,18.1,-19.2,0,"Einzelfall","Ecken ist Trumpf, der Partner hat angesagt und hat keine Schaufel mehr. Ich liege mit der Schaufel Dame vorne. Rechts hat als einzigen Trumpf das Nell.","Das blanke Nell ist verloren, sobald der Bauer gezogen wird. Jetzt macht es oft noch einen Stich.","Der Partner gibt nach Rechts und hat wahrscheinlich den Bauer. Dann sind 14 Punkte weg, und im Stich liegen nur 3."],
+[171,2,2,["K6","S6","H6","E7","K7","K8","H7","HK"],"K6","S6",6.7,2.2,61,35,15.1,-7.1,0,"Einzelfall","Schaufel ist Trumpf, Links hat angesagt. Ich liege mit dem Kreuz Ass vorne, und der Partner gibt als Letzter.","Die Schaufel 6 wird wohl bald gezogen und macht dann nichts mehr. Jetzt holt sie den Stich, und der Partner kann ausspielen.","Der Stich gehört uns schon. Den eigenen Partner sticht man nicht ab."],
+[53,5,1,["HU","KA","KU","ST","SA"],"HU","ST",6.1,1.8,49,10,16.3,-18.7,0,"Schmieren","Ecken ist Trumpf, Links spielt die Ecken Dame und liegt vorne. Rechts ist sein Partner. Der Trumpf-Bauer ist noch draussen.","Die Schaufel 10 zu schmieren bringt 10 statt 2 Punkte, und der Herz Bauer bleibt als höchstes Herz.","Der Stich ist nicht sicher. Hat der Partner den Bauer, sind die 10 Punkte weg."],
+[163,6,1,["SA","ST","H6","H7"],"SA","H6",5.7,2.7,55,29,18.3,-15.5,0,"Ass anspielen","Kreuz ist Trumpf, Rechts hat angesagt und spielt aus. Nur der Trumpf-König ist noch draussen, und er ist bei einem Gegner.","Mit der Herz 6 riskiert er keine Punkte. Das Schaufel Ass kann abgestochen werden.","Von Schaufel ist erst eine Karte weg. Die Gegner haben also meistens noch Schaufel und geben vielleicht nur an. Sticht einer trotzdem, ist sein letzter Trumpf weg."],
+[179,8,1,["E7","K8"],"E7","K8",3.9,0.5,49,0,8,0,0,"Letzte Stiche","Undenufe, Rechts hat angesagt. Ich spiele die Herz 10. Rechts hat noch Ecken 7 und Kreuz 8, beide sind Bock.","Nimmt Links den Stich, sind die 8 Punkte daheim. Die Ecken 7 macht den letzten Stich eher, denn Ecken sind noch zwei draussen, Kreuz nur eine.","Ob Links den Stich nimmt, ist nicht sicher. Eine 8 gibt man sonst nur in einen sicheren Stich."]];
+const PRN=['Ich','Rechts','Partner','Links'];
+let prI=0,prN=0;
+const prKey=z=>z.slice(0,3).join('-');
+const prAlle=()=>store.get('pruef21',{});
+const prFertig=()=>{
+ const A=prAlle();
+ return PRZ.filter(z=>(A[prKey(z)]||{}).c).length;
+};
+/* Alles zu einer Stelle: das Spiel g, der Zug n, an dem die Stelle kommt, und die erlaubten Karten */
+function prDaten(z){
+ const[nr,f,t,by,we,m]=PRG.find(x=>x[0]===z[0]),H=[[],[],[],[]],S=nsStiche({m,f,t});
+ for(const T of S)for(const x of T.z)H[x.p].push(x.c);
+ const T=S[z[1]-1],k=T.z.findIndex(x=>x.p===z[2]);
+ return{g:{h:H.flat().join(''),m,f,t,by,N:PRN},S,we,n:T.z[k].i,darf:legal(z[3],T.z.slice(0,k),t)};
+}
+/* Antwort merken: c = Karte, t = Kommentar. Ganz leere Antworten fallen weg */
+function prMerk(z,x){
+ const A=prAlle(),k=prKey(z),a={...A[k],...x,at:Date.now()};
+ if(a.c||a.t)A[k]=a;
+ else delete A[k];
+ store.set('pruef21',A);
+}
+function prTisch(z,D){
+ const{g,S}=D,j=Math.max(0,Math.ceil(prN/4)-1),T=S[j],da=T.z.filter(x=>x.i<prN),voll=da.length===4;
+ const gesp=new Set((g.m.match(/../g)).slice(0,prN)),H=g.h.match(/../g),pt=[0,0];
+ S.forEach((x,q)=>{if(q<j||q===j&&voll)pt[x.w%2]+=x.pt});
+ const b=da.length?da.reduce((a,x)=>nsSchlaegt(x.c,a.c,g.t)?x:a):null,ans=g.by==='P'?(g.f+2)%4:g.f;
+ const platz=p=>{
+  const m=da.find(x=>x.p===p),R=H.slice(p*9,p*9+9).filter(c=>!gesp.has(c));
+  const rolle=[p===ans?'hat angesagt':'',p===T.v?'spielt aus':'',voll&&T.w===p?'macht den Stich':''].filter(Boolean).join(', ');
+  const hand=[...'SHKE'].map(s=>{
+   const l=byHand(R.filter(c=>c[0]===s));
+   return l.length?`<span>${sym(s)} ${l.map(c=>RN[deck][RK.indexOf(c[1])]).join(' ')}</span>`:'';
+  }).join('');
+  const hier=m&&m.i===D.n;
+  return`<div class="nsp nspl-${'dcba'[p]}${p===z[2]?' prw':''}"><b>${PRN[p]}</b><small>${rolle||'&nbsp;'}</small><div class="nsc${b&&b.p===p?' vorn':''}${m?'':' leer'}"${m?` role="img" aria-label="${nsWort(m.c)}"`:''}>${m?cardFace(m.c):''}</div>${hier?'<small>die geprüfte Karte</small>':''}<div class="nsh">${hand}</div></div>`;
+ };
+ const an=prN===D.n,txt=an?`<b>Hier ist die Stelle:</b> ${PRN[z[2]]} ist am Zug.`:!prN?`${PRN[g.f]} spielt aus. Mit «Weiter» läuft das Spiel Karte für Karte.`:voll?`Stich für <b>${PRN[T.w]}</b>, ${T.pt} Punkte.`:`${PRN[da[da.length-1].p]} spielt ${nsWort(da[da.length-1].c)}.`;
+ const vorbei=S.slice(0,Math.floor(prN/4));
+ return`<p class="nsinfo">${nsOU(g.t)?(g.t==='O'?'Obenabe':'Undenufe'):'Trumpf '+nsFarbe(g.t)}, ${g.by==='P'?`${PRN[g.f]} hat geschoben, `:''}${PRN[ans]} hat angesagt · <b>Stich ${j+1} von 9</b> · Ich und Partner ${pt[0]}, Gegner ${pt[1]}</p>
+ <div class="nst">${[2,3,1,0].map(platz).join('')}</div>
+ <p class="nstxt${an?' prhier':''}" role="status">${txt}</p>
+ <div class="nsb prnav"><button type="button" class="btn" data-pr="anf"${prN?'':' disabled'}>Zum Anfang</button><button type="button" class="btn" data-pr="-1"${prN?'':' disabled'}>Zurück</button><button type="button" class="btn go" data-pr="1"${prN<36?'':' disabled'}>Weiter</button><button type="button" class="btn" data-pr="st"${an?' disabled':''}>Zur Stelle</button></div>
+ ${vorbei.length?`<table class="prt"><thead><tr><th>Stich</th>${PRN.map(n=>`<th>${n}</th>`).join('')}<th>Punkte</th></tr></thead><tbody>${vorbei.map((x,i)=>`<tr><td>${i+1}</td>${[0,1,2,3].map(p=>{const q=x.z.find(y=>y.p===p);return`<td class="${x.w===p?'w':''}">${sym(q.c[0])} ${RN[deck][RK.indexOf(q.c[1])]}${x.v===p?'<small> aus</small>':''}</td>`}).join('')}<td>${x.pt}</td></tr>`).join('')}</tbody></table>`:''}`;
+}
+/* Gespielt, Vorschlag und die Karte von Max nebeneinander */
+function prVergleich(z,c){
+ if(!c)return'Tippe die Karte an, die du spielen würdest.';
+ const wie=c===z[4]?'gleich wie im Spiel':c===z[5]?'gleich wie der Vorschlag':'eine dritte Karte';
+ return`Du spielst <b>${nsWort(c)}</b>, ${wie}. Gespielt wurde ${nsWort(z[4])}, der Vorschlag ist ${nsWort(z[5])}.`;
+}
+function prText(z,D){
+ const a=prAlle()[prKey(z)]||{},z1=x=>Math.abs(x).toFixed(1);
+ const risiko=`${z[8]===100?'Immer besser.':`In ${z[8]} von 100 Verteilungen besser, dann um ${z1(z[10])} Punkte.`} ${z[9]?`In ${z[9]} schlechter, dann um ${z1(z[11])} Punkte.`:'Nie schlechter.'}`;
+ return`<h3>${PRN[z[2]]} hat diese Karten. Was würdest du spielen?</h3>
+ <div class="prh">${byHand(z[3]).map(c=>{
+  const ok=D.darf.includes(c),m=c===z[4]?'gespielt':c===z[5]?'Vorschlag':'';
+  return`<button type="button" class="prk${c===z[4]?' prg':c===z[5]?' prv':''}" data-prc="${c}" aria-pressed="${a.c===c}" aria-label="${nsWort(c)}${m?', '+m:''}${ok?'':', nicht erlaubt'}"${ok?'':' disabled'}><span class="pc">${cardFace(c)}</span><small>${a.c===c?'<b>Du</b>'+(m?', ':''):''}${m||(a.c===c?'':'&nbsp;')}</small></button>`;
+ }).join('')}</div>
+ <p class="prd" role="status">${prVergleich(z,a.c)}</p>
+ <label for="prT"><b>Dein Kommentar</b></label><textarea id="prT" maxlength="2000" placeholder="Warum würdest du so spielen?">${nsEsc(a.t||'')}</textarea>
+ <div class="prtx"><p><b>Bekannt war:</b> ${nsEsc(z[14])}</p><p><b>Für ${nsWort(z[5])} (Vorschlag):</b> ${nsEsc(z[15])}</p><p><b>Für ${nsWort(z[4])} (gespielt):</b> ${nsEsc(z[16])}</p>
+ <p><b>Rechnung im Bericht:</b> Der Vorschlag bringt im Schnitt ${z1(z[6])} Punkte mehr${z[7]?` (± ${z1(z[7])})`:''}. ${risiko}</p></div>`;
+}
+function prZeig(){
+ /* Die Texte nennen die französischen Farben, darum hier immer französische Karten */
+ const alt=deck;
+ deck='fr';
+ try{
+  const z=PRZ[prI],D=prDaten(z),A=prAlle(),n=prFertig();
+  const reihe=k=>`<div class="prl"><span>${k?'14 klare Stellen':'7 Ansichtssachen'}</span>${PRZ.map((x,i)=>x[12]!==k?'':`<button type="button" data-pri="${i}" class="${(A[prKey(x)]||{}).c?'da':''}" aria-current="${i===prI}" aria-label="Spiel ${x[0]}, Stich ${x[1]}, ${PRN[x[2]]}${(A[prKey(x)]||{}).c?', beantwortet':''}">${x[0]}${(A[prKey(x)]||{}).c?' ✓':''}</button>`).join('')}</div>`;
+  $('prIn').innerHTML=`<div class="nskopf"><h2>21 Stellen prüfen</h2><button type="button" class="btn ghost" data-pr="zu">Schliessen</button></div>
+  ${reihe(1)}${reihe(0)}
+  <h3 class="prti">Spiel ${z[0]}, Stich ${z[1]}, ${PRN[z[2]]}: ${nsWort(z[5])} statt ${nsWort(z[4])} <span>${z[12]?'klare Stelle':'Ansichtssache'} · ${nsEsc(z[13])}</span></h3>
+  <div class="prg2"><div id="prL">${prTisch(z,D)}</div><div>${prText(z,D)}</div></div>
+  <div class="nsb prend"><button type="button" class="btn" data-pr="vor"${prI?'':' disabled'}>Vorherige Stelle</button><button type="button" class="btn go" data-pr="nae"${prI<PRZ.length-1?'':' disabled'}>Nächste Stelle</button><button type="button" class="btn" data-pr="ex">Für Claude exportieren (${n} von 21)</button></div>
+  <p class="small mut" id="prM" role="status">Deine Antworten sind nur auf diesem Gerät gespeichert.</p>`;
+ }finally{
+  deck=alt;
+ }
+}
+/* Stelle wechseln: das Spiel beginnt wieder bei der ersten Karte */
+function prGeh(i){
+ prI=Math.max(0,Math.min(PRZ.length-1,i));
+ prN=0;
+ prZeig();
+ $('prD').scrollTop=0;
+}
+function prExport(){
+ const A=prAlle(),o=PRZ.map(z=>{
+  const D=prDaten(z),a=A[prKey(z)]||{};
+  return{spiel:z[0],stich:z[1],spieler:PRN[z[2]],art:z[12]?'klar':'Ansichtssache',vorhand:D.g.f,trumpf:D.g.t,ansage:D.g.by,zug:D.n,hand:z[3],gespielt:z[4],vorschlag:z[5],max:a.c||null,kommentar:a.t||'',zeit:a.at?new Date(a.at).toISOString():null,haende:[0,1,2,3].map(p=>D.g.h.match(/../g).slice(p*9,p*9+9)),zuege:D.g.m.match(/../g)};
+ }).filter(x=>x.max||x.kommentar);
+ if(!o.length){
+  $('prM').textContent='Noch keine Antwort zum Exportieren.';
+  return;
+ }
+ const f=new Blob([JSON.stringify({quelle:'Jasscomputer, 21 Stellen zur Prüfung',fassung:MLF,plaetze:'0 = Ich, 1 = Rechts, 2 = Partner, 3 = Links',karten:'Farbe S H K E, Wert 6 7 8 9 T U O K A (U = Bauer, O = Dame)',ansage:'M = Vorhand, P = geschoben',stellen:o},null,1)],{type:'application/json'}),a=document.createElement('a');
+ a.href=URL.createObjectURL(f);
+ a.download='Jass 21 Stellen '+new Date().toISOString().slice(0,10)+'.json';
+ /* Im Fenster anhängen, sonst ist der Link gesperrt, solange es offen ist */
+ $('prD').appendChild(a);
+ a.click();
+ a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+ $('prM').textContent=`${o.length} ${o.length===1?'Antwort':'Antworten'} exportiert ✓ Lade die Datei im Projekt hoch.`;
+}
+function prAuf(){
+ if(!maxk())return;
+ if(!$('prD')){
+  const D=document.createElement('dialog');
+  D.id='prD';
+  D.setAttribute('aria-label','21 Stellen prüfen');
+  D.innerHTML='<div id="prIn"></div>';
+  document.body.append(D);
+  D.addEventListener('click',e=>{
+   const b=e.target.closest('button');
+   if(!b)return;
+   const w=b.dataset.pr;
+   if(b.dataset.pri)return prGeh(+b.dataset.pri);
+   if(b.dataset.prc){
+    const z=PRZ[prI],c=b.dataset.prc;
+    /* Nochmals tippen nimmt die Wahl zurück */
+    prMerk(z,{c:(prAlle()[prKey(z)]||{}).c===c?null:c});
+    prZeig();
+    $('prIn').querySelector(`[data-prc="${c}"]`).focus({preventScroll:true});
+    return;
+   }
+   if(w==='zu'){
+    D.close();
+    return;
+   }
+   if(w==='ex')return prExport();
+   if(w==='vor')return prGeh(prI-1);
+   if(w==='nae')return prGeh(prI+1);
+   if(w)prSchritt(w);
+  });
+  D.addEventListener('input',e=>{
+   if(e.target.id==='prT')prMerk(PRZ[prI],{t:e.target.value.trim()});
+  });
+  D.addEventListener('keydown',e=>{
+   if(e.target.id==='prT'||e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+   e.preventDefault();
+   prSchritt(e.key==='ArrowRight'?'1':'-1');
+  });
+  /* Die Zahl im Auswahlfenster nachführen */
+  D.addEventListener('close',()=>{if(!$('vrbox').hidden)vrWahl()});
+ }
+ const A=prAlle(),i=PRZ.findIndex(z=>!(A[prKey(z)]||{}).c);
+ $('prD').showModal();
+ prGeh(i<0?0:i);
+ $('prIn').querySelector('[data-pr="1"]').focus({preventScroll:true});
+}
+/* w: 'anf' = erste Karte, 'st' = zur Stelle, sonst Schritte vor oder zurück */
+function prSchritt(w){
+ const n=prDaten(PRZ[prI]).n;
+ prN=w==='anf'?0:w==='st'?n:Math.max(0,Math.min(36,prN+ +w));
+ prZeig();
+ const k=$('prIn').querySelector(`[data-pr="${w}"]:not(:disabled)`)||$('prIn').querySelector('.prnav button:not(:disabled)');
+ if(k)k.focus({preventScroll:true});
+}
 /* ---------- Anzeige ---------- */
 const SO='SHKE',byHand=h=>h.slice().sort((a,b)=>SO.indexOf(a[0])-SO.indexOf(b[0])||RK.indexOf(b[1])-RK.indexOf(a[1]));/* Immer A K D B 10 9 8 7 6, auch beim Trumpf: Umstecken würde am Tisch etwas verraten. Farben rot und schwarz abwechselnd */
 function draw(){if(phase==='err'){$('info').textContent='';$('me').textContent='Der Rechner konnte nicht starten. Bitte lade die Seite neu oder nimm einen anderen Browser.';$('act').innerHTML='';return}
@@ -2710,7 +2931,7 @@ $('offen').onclick=()=>{offen=!offen;store.set('offen',offen);draw()};
 $('deck').onclick=()=>{deck=deck==='fr'?'de':'fr';store.set('deck',deck);if(WEB)try{localStorage.setItem('jt-deck',deck)}catch(e){}rules();draw()};
 $('vrb').onclick=()=>{if(phase==='err')return;if($('vrbox').hidden)vrWahl();else $('vrbox').hidden=true};
 $('vrbox').oninput=e=>{if(e.target.id!=='nick')return;PN[0]=e.target.value.trim().slice(0,14)||'Max';store.set('nick',PN[0]);draw()};
-$('vrbox').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;const w=b.dataset.w;if(w==='ex')return vierExport(b.firstChild,b.dataset.v);if(w==='v4'&&!aktSatz())return;if(w==='v4'&&!maxk())return;
+$('vrbox').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;const w=b.dataset.w;if(w==='ex')return vierExport(b.firstChild,b.dataset.v);if(w==='pr')return prAuf();if(w==='v4'&&!aktSatz())return;if(w==='v4'&&!maxk())return;
  /* Eine laufende Runde der gleichen Art wird ersetzt: zweimal tippen */
  if(b.disabled||(w==='tg'&&glStand()!=='frei')||(w==='tz'&&glStand()==='laeuft'))return;
  const a=w[0]==='w'?null:w[0];if(a&&a!=='x'&&!b.dataset.ja){const x=a===art()?P:(store.get('runde-'+a,null)||{}).P;if(x&&x.b.length&&x.b.length<(a==='n'?PARTIE:48)){b.dataset.ja=1;b.firstChild.textContent='Nochmals tippen: Die angefangene Runde wird gelöscht';return}}
